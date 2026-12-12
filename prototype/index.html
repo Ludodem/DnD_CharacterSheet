@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche de Korgun Stoneward</title>
+<meta name="claude:search" content="Fiche de personnage interactive pour Donjons et Dragons 2024, pensée pour le téléphone : Korgun Stoneward, paladin goliath de niveau 5. On y suit points de vie, spell points, Lay on Hands, Channel Divinity et autres ressources, et on lance les jets de caractéristique, d'attaque et de dégâts au toucher. Présentation en grimoire enluminé : parchemin, lettrines rouges, dorures et reliure de cuir. Autres noms : character sheet, feuille de perso, lanceur de dés.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5.3.0/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5.3.0/latin-400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5.3.0/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english-sc@5.3.0/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/grenze-gotisch@5.3.0/latin-600.css">
+<style>
+/* Plan : un grimoire enluminé. Parchemin vieilli, encre sépia, rubriques rouges et lettrines, dorures tirées de l'armure de Korgun ;
+   la barre de dés et les résultats sont la reliure de cuir. Les pigments des ressources gardent le code de la fiche papier. */
+:root{color-scheme:light;--page:#E8D7AF;--vellum:rgba(250,241,214,.72);--vel:#F4E8C9;--sunk:#D8C493;--ink:#2A1C0F;--muted:#684F30;--line:#B19A66;--rule:#7C6338;
+--rubric:#8C2318;--rubric-ink:#FBEFD0;--gold:#A8822A;--gold-hi:#EBD083;--accent:#9A7420;--leather-ink:#F1E2BC;--leather-muted:#C2AC80;
+--act:#4A6B26;--bonus:#B5611A;--react:#6B3E7C;--cd:#27508F;--heal:#A32B1E;--sp:#1F7468;--stone:#6C6152;
+--frak:"Grenze Gotisch","Old English Text MT",Georgia,serif;--sc:"IM Fell English SC","Alegreya",Georgia,serif;--body:"Alegreya",Georgia,"Times New Roman",serif;
+--frame:inset 0 0 0 2px var(--vel),inset 0 0 0 3px var(--line);--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .06 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");--stain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .3 0 0 0 0 .08 .95 0 0 0 -.34'/%3E%3C/filter%3E%3Crect width='640' height='640' filter='url(%23s)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--page);background-image:var(--paper),var(--stain);color:var(--ink);font:17.5px/1.36 var(--body);font-variant-numeric:lining-nums;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}
+.num{font-family:var(--body);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.lab{font:400 13.5px/1.1 var(--sc);letter-spacing:.05em;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:560px;margin:0 auto;padding-bottom:160px;background:linear-gradient(90deg,rgba(105,70,25,.2),transparent 22px,transparent calc(100% - 22px),rgba(105,70,25,.2))}
+.sec{padding:0 16px;margin-top:28px}
+.sh{margin:0}.sh button{display:flex;width:100%;align-items:center;padding:0 0 8px;font:400 22px/1 var(--sc);letter-spacing:.03em;color:var(--ink);border-bottom:1px solid var(--rule);position:relative}
+.sh button::after{content:"";position:absolute;left:0;right:0;bottom:-4px;border-bottom:1px solid var(--line)}
+.ini{flex:none;width:40px;height:40px;display:grid;place-items:center;margin-right:7px;font:600 30px/1 var(--frak);color:var(--rubric-ink);background:var(--rubric);border:1px solid #5A120B;border-radius:3px;box-shadow:inset 0 0 0 2px var(--rubric),inset 0 0 0 3px var(--gold-hi),0 2px 3px rgba(60,30,10,.35)}
+.chev{margin-left:auto;margin-right:4px;width:10px;height:10px;border-right:2px solid var(--rule);border-bottom:2px solid var(--rule);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.sec[data-closed] .chev{transform:rotate(-45deg)}.sec[data-closed] .sb{display:none}
+.sb{padding-top:18px;display:grid;gap:12px}
+.card,.tile,.ab,.sv{background:var(--vellum);border:1px solid var(--rule);border-radius:4px;box-shadow:var(--frame)}
+.card{padding:13px 15px}
+button.card,button.tile,.ab,.sv{box-shadow:var(--frame),0 2px 0 var(--rule)}
+button.card:active,button.tile:active,.ab:active,.sv:active{transform:translateY(2px);box-shadow:var(--frame)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid var(--rule);background:linear-gradient(#F8EED3,#E8D8AC);font-weight:700;text-align:center;box-shadow:0 2px 0 var(--rule)}
+.btn:active{transform:translateY(2px);box-shadow:none}.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:linear-gradient(#A63021,#7B1C12);color:var(--rubric-ink);border-color:#5A120B;box-shadow:0 2px 0 #4C0E08,inset 0 0 0 1px rgba(235,208,131,.6)}
+.btn.bad{color:var(--heal);border-color:currentColor}.btn.good{color:var(--act);border-color:currentColor}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>.btn{flex:1 1 auto}
+.mut{color:var(--muted)}.sub{font-size:15px;font-style:italic;color:var(--muted);margin:0}
+p{margin:0}
+</style>
+</head>
+<body>
+<main>
+<div id="fxbar" hidden></div>
+
+<style>
+.slab{padding:22px 16px 26px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;border-bottom:1px solid var(--rule);position:relative}
+.slab::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid var(--line)}
+.slab::before{content:"";position:absolute;left:50%;bottom:-17px;width:34px;height:30px;transform:translateX(-50%);background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238C2318' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22V4M5 4v5a7 7 0 0 0 14 0V4M3.4 6 5 3.6 6.6 6M10.4 4.4 12 2l1.6 2.4M17.4 6 19 3.6 20.6 6'/%3E%3C/svg%3E") center/24px no-repeat;z-index:1}
+.por{width:132px;height:198px;border-radius:66px 66px 5px 5px;padding:5px;background:linear-gradient(135deg,#EBD083,#8A6619 38%,#F2DC95 58%,#74540F);box-shadow:0 0 0 1px #4A3510,0 7px 16px rgba(60,35,10,.5);display:grid;place-items:center;overflow:hidden}
+.por img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;border-radius:61px 61px 2px 2px;outline:1px solid #4A3510}
+.por .ph{display:grid;justify-items:center;gap:6px;color:#3A2910;font-size:13px;text-align:center;line-height:1.15;padding:6px}.por svg{width:38px;height:38px}
+.who{min-width:0}
+.who h1{margin:0;font:600 41px/.95 var(--frak);color:var(--ink);text-wrap:balance}.who h1::first-letter{color:var(--rubric)}
+.epi{font-style:italic;color:var(--rubric);margin-top:7px;font-size:18px;line-height:1.15}
+.tags{margin-top:9px;font-size:15.5px;line-height:1.3;color:var(--muted)}.tags b{color:var(--ink)}
+.xp{margin-top:10px;display:block;width:100%;font:400 13px/1.1 var(--sc);letter-spacing:.04em;color:var(--muted)}
+.xp i{display:block;height:5px;background:var(--sunk);border:1px solid var(--rule);margin-top:5px;border-radius:2px;overflow:hidden}.xp i b{display:block;height:100%;background:var(--gold)}
+</style>
+<header class="slab">
+  <button class="por" id="por" aria-label="Agrandir l’illustration de Korgun"></button>
+  <div class="who">
+    <h1>Korgun Stoneward</h1>
+    <div class="epi">« Chevalier triple-pointe »</div>
+    <div class="tags"><b>Paladin 5</b> · Oath of Devotion<br>Goliath (stone) · Flaming Fist · Lawful Good</div>
+    <button class="xp" id="xp" aria-label="Modifier les points d’expérience"></button>
+  </div>
+</header>
+<img class="frise" src="frise.webp" alt="">
+
+<style>
+.vit{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:10px}
+.hp{display:block;width:100%;padding:14px 15px}
+.hp .top{display:flex;align-items:baseline;gap:8px}
+.hp .n{font-size:56px;line-height:.92;color:var(--rubric)}.hp .of{font-size:22px;color:var(--muted)}
+.hp .tmp{margin-left:auto;font-weight:700;color:var(--cd);font-size:15px}
+.meter{display:block;height:11px;border-radius:2px;background:var(--sunk);border:1px solid var(--rule);overflow:hidden;margin-top:10px}.meter>i{display:block;height:100%;background:var(--c,var(--heal));transition:width .25s;box-shadow:inset 0 2px 0 rgba(255,255,255,.28)}
+.hp .hint{display:block;margin-top:8px;font-size:14.5px;font-style:italic;color:var(--muted)}
+.acb{display:grid;justify-items:center;align-content:center;gap:6px;padding:10px 8px}
+.shd{position:relative;width:88px;height:100px;display:grid;place-items:center;color:var(--gold);filter:drop-shadow(0 2px 2px rgba(60,35,10,.35))}.shd svg{position:absolute;inset:0;width:100%;height:100%}.shd path:first-child{fill:#F7EDCF}
+.shd b{position:relative;font-size:46px;line-height:1;margin-top:-8px;color:var(--ink)}
+.acb.up .shd b{color:var(--rubric)}.acb small{font-size:13px;font-style:italic;color:var(--rubric);line-height:1.1;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.tile:nth-child(n+4){grid-column:span 3}
+.tile{grid-column:span 2;padding:10px 6px 8px;text-align:center;display:grid;gap:4px;justify-items:center}
+.tile .v{font-size:25px;line-height:1}.tile .v small{font:400 15px var(--body);color:var(--muted)}.tile.up .v{color:var(--rubric)}
+.fx{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--vel);border:1px solid var(--rubric);border-radius:99px;padding:5px 6px 5px 13px;font-size:15.5px;line-height:1.2;box-shadow:inset 0 0 0 2px var(--vel),inset 0 0 0 3px rgba(140,35,24,.3)}
+.chip small{color:var(--muted);font-size:14px;font-style:italic}.chip .x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:20px;line-height:1;background:var(--page);border:1px solid var(--line)}
+.death .pl{display:flex;align-items:center;gap:10px;margin:6px 0}
+</style>
+<section class="sec" style="margin-top:30px"><div class="sb" style="padding-top:0">
+  <div class="vit"><button class="btn" id="tray">Lancer un dé</button><div class="hpc card"><button class="hp" id="hp" aria-label="Points de vie : encaisser ou soigner"></button><div class="hq" id="hq"><button class="btn bad" data-d="-1" aria-label="Retirer 1 point de vie">−1</button><button class="btn good" data-d="1" aria-label="Ajouter 1 point de vie">+1</button><button class="btn bad" data-d="-5" aria-label="Retirer 5 points de vie">−5</button><button class="btn good" data-d="5" aria-label="Ajouter 5 points de vie">+5</button></div><span class="meter" id="hpm"><i></i></span><button class="acb" id="ac" aria-label="Classe d’armure : voir le détail"></button></div></div>
+  <div id="death"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="fx" id="fx"></div>
+</div></section>
+
+<style>
+.abg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ab{padding:10px 6px 9px;display:grid;justify-items:center;gap:3px}
+.ab .lab{color:var(--rubric);font-size:15px}
+.ab .m{font-size:36px;line-height:1}
+.ab .s{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--page);font-size:15px;font-weight:700;line-height:1;box-shadow:inset 0 0 0 2px var(--page),inset 0 0 0 3px var(--line)}
+.svg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sv{padding:7px 0 6px;display:grid;justify-items:center;gap:2px;font:400 13px/1 var(--sc);letter-spacing:.04em;color:var(--muted)}
+.sv b{font-size:18px;color:var(--ink)}.sv.p{border-color:var(--rubric)}.sv.p b{color:var(--rubric)}
+.skl{display:grid;gap:0}
+.sk{display:flex;align-items:center;gap:10px;width:100%;padding:10px 4px;border-bottom:1px solid var(--line);min-height:44px}
+.sk:last-child{border-bottom:0}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--muted);flex:none}.dot.p{background:var(--rubric);border-color:var(--rubric)}
+.sk .a{font:400 12.5px var(--sc);letter-spacing:.05em;color:var(--muted)}.sk .v{margin-left:auto;font-size:19px}
+.profs{display:flex;flex-wrap:wrap;gap:8px}.profs .btn{flex:1 1 44%;justify-content:space-between}
+details>summary{cursor:pointer;font-weight:700;padding:10px 2px;list-style:none;display:flex;align-items:center;gap:8px;color:var(--rubric)}
+details>summary::-webkit-details-marker{display:none}details>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}details[open]>summary::after{transform:rotate(-135deg)}
+</style>
+<section class="sec" data-sec="abil">
+  <h2 class="sh"><button aria-expanded="true" aria-label="Caractéristiques et jets"><span class="ini" aria-hidden="true">C</span><span aria-hidden="true">aractéristiques et jets</span><i class="chev"></i></button></h2>
+  <div class="sb">
+    <div class="abg" id="abg"></div>
+    <div id="abp"></div>
+    <div><div class="lab" style="margin-bottom:8px">Compétences maîtrisées</div><div class="profs" id="profs"></div></div>
+  </div>
+</section>
+
+<style>
+.resg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.res{display:grid;gap:8px;align-content:start}.res.wide{grid-column:1/-1}
+.rh{display:flex;align-items:baseline;gap:8px}.rn{font-weight:700;line-height:1.15}.rv{margin-left:auto;font-size:21px;color:var(--c);white-space:nowrap}.rv i{font:400 15px var(--body);color:var(--muted);font-style:normal}
+.pips{display:flex;flex-wrap:wrap;gap:2px;margin:0 -5px}
+.pip{width:36px;height:36px;display:grid;place-items:center}.pips.sm .pip{width:21.5px;height:32px}
+.pip i{display:block;width:20px;height:20px;background:var(--c);border:2px solid var(--c);box-shadow:0 1px 1px rgba(60,35,10,.35)}.pips.sm .pip i{width:14px;height:14px}
+
+.sq i,.k.sq{border-radius:2px}.ci i{border-radius:50%}.di i{transform:rotate(45deg) scale(.82)}
+.tz i{border:0;box-shadow:none;clip-path:polygon(24% 6%,76% 6%,100% 94%,0 94%)}
+.cr i{border:0;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.rf{display:flex;align-items:center;gap:8px;font-size:14.5px;font-style:italic;color:var(--muted);line-height:1.25}.rf .btn{font-style:normal}
+.rf .stp{margin-left:auto;display:flex;gap:6px}.rf .btn{min-height:38px;min-width:44px;padding:4px 10px}
+</style>
+<section class="sec" data-sec="res">
+  <h2 class="sh"><button aria-expanded="true" aria-label="Ressources"><span class="ini" aria-hidden="true">R</span><span aria-hidden="true">essources</span><i class="chev"></i></button></h2>
+  <div class="sb"><div class="resg" id="res"></div>
+  <div class="row"><button class="btn" id="srest">Repos court</button><button class="btn" id="lrest">Repos long</button></div></div>
+</section>
+
+<style>
+.wp{display:grid;gap:10px}
+.wh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;align-items:center}.wh b{font-size:20px}.wh small{grid-column:1/-1;grid-row:2;color:var(--muted);font-size:15px;font-style:italic}
+.tag{grid-column:2;grid-row:1;font:400 13px/1 var(--sc);letter-spacing:.05em;border:1px solid var(--rubric);border-radius:3px;padding:4px 7px;color:var(--rubric)}
+.wb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wb .btn{flex-direction:column;gap:1px;font:400 13.5px/1.1 var(--sc);letter-spacing:.04em;padding:7px 6px;color:var(--muted)}
+.wb .btn b{font:700 22px/1.1 var(--body);letter-spacing:0;color:var(--ink)}.wb .btn.up b{color:var(--rubric)}
+.grp{display:flex;align-items:center;gap:9px;margin:10px 0 0}.grp .lab{color:var(--ink);font-size:16px}
+.ty{flex:none;display:inline-block}
+.ty.action{width:13px;height:13px;border-radius:50%;background:var(--act)}
+.ty.bonus{width:0;height:0;border-left:7.5px solid transparent;border-right:7.5px solid transparent;border-bottom:13px solid var(--bonus)}
+.ty.reaction{width:15px;height:15px;background:var(--react);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
+.ty.passive{width:13px;height:3px;background:var(--muted);border-radius:2px}
+.its{padding:4px;overflow:hidden}
+.it{border-bottom:1px solid var(--line)}.it:last-child{border-bottom:0}
+.ih{display:flex;align-items:center;gap:10px;width:100%;padding:11px 11px;min-height:50px}
+.in{font-weight:700;line-height:1.15;min-width:0}.in small{display:block;font-weight:400;font-style:italic;font-size:14.5px;color:var(--muted);margin-top:2px}
+.cost{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:17px;white-space:nowrap}
+.k{display:inline-block;width:11px;height:11px;background:var(--c)}.k.ci{border-radius:50%}.k.di{transform:rotate(45deg) scale(.85)}.k.tz{clip-path:polygon(24% 6%,76% 6%,100% 94%,0 94%);width:13px}.k.cr{clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);width:13px;height:13px}
+.ih .chev{margin-left:6px;margin-right:2px;flex:none}.ih .in+.chev{margin-left:auto}
+.it[data-open] .ih .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.it[data-open]{background:rgba(255,250,232,.55)}
+.ib{padding:0 11px 13px;display:grid;gap:10px}.ib p{font-size:16.5px}
+.ib>p:first-child::first-letter{font:600 30px/.8 var(--frak);color:var(--rubric);padding-right:2px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--sunk)}
+.seg button{flex:1;min-height:40px;padding:4px 6px;text-align:center;font-size:15px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--rubric);color:var(--rubric-ink);font-weight:700}
+.ck{display:flex;align-items:center;gap:8px;font-size:16px;min-height:36px}.ck input{width:20px;height:20px;accent-color:var(--rubric)}
+</style>
+<section class="sec" data-sec="combat">
+  <h2 class="sh"><button aria-expanded="true" aria-label="Combat"><span class="ini" aria-hidden="true">C</span><span aria-hidden="true">ombat</span><i class="chev"></i></button></h2>
+  <div class="sb" id="combat"></div>
+</section>
+
+<style>
+.li{display:grid;gap:0;padding:4px}.li>div{padding:10px 11px;border-bottom:1px solid var(--line)}.li>div:last-child{border-bottom:0}.li b{display:block}.li small{color:var(--muted);font-size:15px;font-style:italic}
+.gold{display:flex;align-items:center;gap:10px;width:100%}.gold .lab{font-size:16px}.gold .v{margin-left:auto;font-size:24px;color:var(--accent)}
+</style>
+<section class="sec" data-sec="gear">
+  <h2 class="sh"><button aria-expanded="true" aria-label="Équipement"><span class="ini" aria-hidden="true">É</span><span aria-hidden="true">quipement</span><i class="chev"></i></button></h2>
+  <div class="sb">
+    <div id="gear" style="display:grid;gap:18px"></div>
+    <button class="card gold" id="gp" aria-label="Modifier les pièces d’or"><span class="lab">Pièces d’or</span><span class="v num" id="gpv"></span></button>
+  </div>
+</section>
+
+<style>
+.oathw{isolation:isolate;padding:0 16px 8px}
+.oath{position:relative;background:linear-gradient(#F8EED2,#E7D5A4);border:1px solid var(--rule);padding:13px 16px 15px;text-align:center;font:italic 400 18.5px/1.32 var(--body);text-wrap:balance;box-shadow:0 3px 6px rgba(60,35,10,.25)}
+.oath span{display:block;font:400 14px/1 var(--sc);letter-spacing:.08em;color:var(--rubric);margin-bottom:7px}
+.oath::before,.oath::after{content:"";position:absolute;top:9px;bottom:-9px;width:26px;background:#CBB278;border:1px solid var(--rule);z-index:-1}
+.oath::before{left:-17px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}.oath::after{right:-17px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:16.5px;margin:0}.kv dt{font:400 14.5px/1.5 var(--sc);letter-spacing:.04em;color:var(--rubric)}.kv dd{margin:0}
+textarea{display:block;width:100%;min-height:120px;font:inherit;line-height:28px;color:inherit;border:1px solid var(--rule);border-radius:4px;padding:6px 12px;resize:vertical;background:var(--vellum) repeating-linear-gradient(transparent 0 27px,rgba(124,99,56,.35) 27px 28px);background-attachment:local;box-shadow:var(--frame)}
+footer{padding:22px 16px 0;font-size:14px;font-style:italic;color:var(--muted);text-align:center}
+</style>
+<section class="sec" data-sec="about">
+  <h2 class="sh"><button aria-expanded="true" aria-label="Personnage"><span class="ini" aria-hidden="true">P</span><span aria-hidden="true">ersonnage</span><i class="chev"></i></button></h2>
+  <div class="sb">
+    <figure class="oathf"><figcaption class="lab">Serment</figcaption>
+    <svg viewBox="0 0 1200 315" role="img" aria-label="Par l’acier et la foi, les trois pointes de la justice protègeront les innocents."><image href="phylactere.webp" width="1200" height="315"/>
+    <path id="oa" d="M236,129 Q597.5,41 959,129" fill="none"/><path id="ob" d="M236,188 Q597.5,100 959,188" fill="none"/>
+    <text class="ot"><textPath href="#oa" startOffset="50%" text-anchor="middle">Par l’acier et la foi, les trois pointes</textPath></text>
+    <text class="ot"><textPath href="#ob" startOffset="50%" text-anchor="middle">de la justice protègeront les innocents</textPath></text></svg></figure>
+    <dl class="card kv">
+      <dt>Histoire</dt><dd>Héros de Hulst et Aurantis</dd>
+      <dt>Langues</dt><dd>Common, Elfe, Giant</dd>
+      <dt>Taille</dt><dd>M · 2,35 m</dd>
+      <dt>Magie</dt><dd>Charisma · DD 14 · attaque de sort +6</dd>
+    </dl>
+    <div><label class="lab" for="notes" style="display:block;margin-bottom:8px">Notes de session</label>
+    <textarea id="notes" placeholder="Ce que Korgun doit retenir…"></textarea></div>
+  </div>
+</section>
+<img class="frise" src="frise.webp" alt="" style="margin-top:26px">
+<footer id="sync">Enregistrement sur cet appareil.</footer>
+</main>
+
+<style>
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(#3C2717,#21130A);border-top:2px solid var(--gold);padding:8px 12px;box-shadow:0 -4px 14px rgba(40,20,5,.4)}
+#bar>div{max-width:536px;margin:0 auto;display:flex;gap:8px;align-items:center}
+#bar .seg{flex:1;min-width:0;background:#160D07;border-color:#6B5226}#bar .seg button{min-height:44px;font-size:14.5px;color:var(--leather-muted)}
+#bar .seg button[aria-pressed="true"],#bar .btn{background:linear-gradient(var(--gold-hi),var(--gold));color:#2A1C0F}
+#bar .btn{border-color:#5A4418;box-shadow:0 2px 0 #5A4418}
+#rc{position:fixed;left:12px;right:12px;bottom:72px;z-index:21;max-width:536px;margin:0 auto;background:linear-gradient(168deg,#4B3321,#28180E);color:var(--leather-ink);border:1px solid #1A0F08;border-radius:6px;padding:15px 17px 17px;box-shadow:inset 0 0 0 3px #2E1D12,inset 0 0 0 4px var(--gold),0 12px 34px rgba(30,15,5,.6);display:grid;gap:6px}
+#rc[hidden]{display:none}
+#rc.pop{animation:pop .22s ease-out}@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:.4}to{transform:none;opacity:1}}
+#rc .rt{font:400 15px/1.2 var(--sc);letter-spacing:.06em;color:var(--gold-hi);padding-right:40px}
+#rc .rr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#rc .tot{font-size:58px;line-height:1;color:var(--gold-hi);text-shadow:0 2px 0 rgba(0,0,0,.45)}#rc .flag{font-weight:700;font-size:18px}
+#rc[data-tone="good"] .tot,#rc[data-tone="good"] .flag{color:#BFDD8E}#rc[data-tone="bad"] .tot,#rc[data-tone="bad"] .flag{color:#F3A092}
+#rc .rd{font-size:16px;color:var(--leather-muted);line-height:1.8}
+.die{display:inline-block;border:1px solid rgba(235,208,131,.4);border-radius:4px;padding:0 6px;color:var(--leather-ink);white-space:nowrap}.die b{font-weight:700}.die s{opacity:.5}.die em{font-style:italic;color:var(--leather-muted)}
+#rc .ra{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}#rc .ra .btn{flex:1 1 auto;background:transparent;border-color:rgba(235,208,131,.45);box-shadow:none;color:var(--leather-ink);min-height:42px}#rc .ra .btn.pri{background:linear-gradient(var(--gold-hi),var(--gold));color:#2A1C0F;border-color:#5A4418}
+#rc .x{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;font-size:26px;line-height:1;color:var(--leather-muted)}
+#sheet,#lb{position:fixed;inset:0;z-index:40}#sheet[hidden],#lb[hidden]{display:none}
+#sheet .bk{position:absolute;inset:0;background:rgba(25,14,6,.62)}
+#sheet .pn{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88%;overflow:auto;background:var(--page);background-image:var(--paper);border-radius:10px 10px 0 0;border-top:4px double var(--gold);padding:16px 16px 22px;display:grid;gap:12px;animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.5}}
+#sheet h3{margin:0;font:400 23px/1.15 var(--sc);letter-spacing:.03em;padding-right:44px}#sheet h3::first-letter{color:var(--rubric)}
+#sheet .cl{position:absolute;top:8px;right:8px;width:44px;height:44px;font-size:28px;line-height:1;display:grid;place-items:center;color:var(--muted)}
+.numin{width:100%;font:700 36px/1.2 var(--body);text-align:center;padding:10px;border:1px solid var(--rule);border-radius:4px;background:var(--vel);color:inherit;box-shadow:var(--frame)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px}.stepper b{font-size:46px;min-width:76px;text-align:center;color:var(--rubric)}.stepper .btn{min-width:56px;font-size:24px}
+.hist{display:grid;gap:0;font-size:15.5px}.hist div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}.hist b{font-size:19px;min-width:34px}.hist small{color:var(--muted)}
+#lb{background:rgba(18,10,4,.95);display:grid;grid-template-rows:1fr auto;gap:12px;padding:16px}
+#lb .im{min-height:0;display:grid;place-items:center}#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 0 0 1px #4A3510,0 0 0 5px var(--gold),0 0 0 6px #4A3510}
+#lb .ph{color:var(--leather-muted);text-align:center;max-width:30ch}#lb .row{max-width:536px;width:100%;margin:0 auto}
+#lb .btn{background:transparent;color:var(--leather-ink);border-color:rgba(235,208,131,.45);box-shadow:none}#lb .btn.pri{background:linear-gradient(var(--gold-hi),var(--gold));color:#2A1C0F;border-color:#5A4418}
+</style>
+<style>
+.ab.on{border-color:var(--rubric);background:#FCF5DF;box-shadow:var(--frame),0 0 0 2px var(--rubric)}
+.dz{display:flex;gap:3px;min-height:8px}.dz i{width:8px;height:8px;border-radius:50%;border:1px solid var(--muted)}.dz i.p{background:var(--rubric);border-color:var(--rubric)}
+.abp{display:grid;gap:10px;border-color:var(--rubric)}
+.abh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.abh b{font:400 20px/1.1 var(--sc);letter-spacing:.03em;color:var(--rubric)}
+.abp .profs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pt{white-space:nowrap;font-style:italic}.pt b{font-style:normal;color:var(--leather-ink)}
+.bl{display:inline-flex;align-items:center;gap:8px;text-align:left}
+.fxr{display:flex;align-items:center;gap:10px}.fxr .btn{margin-left:auto;flex:none}
+#fxbar{position:sticky;top:0;z-index:15;background:linear-gradient(#3C2717,#21130A);border-bottom:2px solid var(--gold);box-shadow:0 4px 12px rgba(40,20,5,.4)}#fxbar[hidden]{display:none}
+.fxb{display:flex;gap:16px;align-items:center;width:100%;min-height:44px;padding:8px 16px;overflow-x:auto;white-space:nowrap;font:400 16px/1 var(--sc);letter-spacing:.04em;color:var(--leather-ink)}
+.fxb span{display:inline-flex;align-items:center;gap:8px}.fxb i{width:11px;height:11px;flex:none;transform:rotate(45deg);background:var(--c);box-shadow:0 0 9px 3px var(--c)}.fxb em{font:italic 400 14px var(--body);letter-spacing:0;color:var(--leather-muted)}
+#aura{position:fixed;inset:0;z-index:30;pointer-events:none;box-shadow:inset 0 0 0 3px var(--a0);animation:aura 2.6s ease-in-out infinite alternate;
+ background:linear-gradient(180deg,var(--a0),transparent) top/100% 54px no-repeat,linear-gradient(0deg,var(--a2),transparent) bottom/100% 54px no-repeat,linear-gradient(90deg,var(--a1),transparent) left/34px 100% no-repeat,linear-gradient(270deg,var(--a3),transparent) right/34px 100% no-repeat}
+#aura[hidden]{display:none}@keyframes aura{from{opacity:.5}to{opacity:1}}
+</style>
+<style>
+/* Habillage peint : parchemin, cadre, écu, arche et frise fournis par Ludovic */
+:root{--page:#DFBD89;--muted:#573F22;--line:#A08248;--rule:#6E5428;--rubric:#7E1D12}
+body{background:#22150B}
+main{background:linear-gradient(90deg,rgba(80,48,12,.3),transparent 24px,transparent calc(100% - 24px),rgba(80,48,12,.3)),#DFBD89 url(parchemin.jpg) top center/100% auto repeat-y;box-shadow:0 0 50px rgba(0,0,0,.6)}
+#sheet .pn{background:#DFBD89 url(parchemin.jpg) top center/100% auto}
+.card,.tile,.ab{border:1px solid transparent;border-radius:0;box-shadow:none;background:rgba(255,248,226,.52);border-image:url(cadre.webp) 125 / 30px / 8px 5px stretch}
+.ab{border-image-width:27px;border-image-outset:7px 5px}.tile{border-image-width:22px;border-image-outset:6px 4px}
+button.card,button.tile,.ab{box-shadow:none}
+button.card:active,button.tile:active,.ab:active{transform:translateY(2px);box-shadow:none;background:rgba(255,250,234,.85)}
+.ab.on{background:rgba(255,251,238,.92);box-shadow:inset 0 0 0 2px var(--rubric)}
+.abp{border-color:transparent}
+.sb{gap:18px}.resg,.abg{gap:16px 12px}.tiles{gap:14px 10px}.vit{grid-template-columns:minmax(0,1fr) 124px;gap:12px}
+.slab{grid-template-columns:156px minmax(0,1fr);gap:14px;border-bottom:0;padding:20px 16px 4px}.slab::before,.slab::after{display:none}
+.por{position:relative;display:block;width:156px;height:208px;padding:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.por img{position:absolute;left:11%;top:8.3%;width:78%;height:88.4%;border-radius:50% 50% 0 0/34% 34% 0 0;outline:0;object-position:50% 0}
+.por::after{content:"";position:absolute;inset:0;background:url(arche.webp) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(45,25,6,.55))}
+.who h1{font-size:38px}
+.frise{display:block;width:min(92%,430px);height:auto;margin:8px auto 0;filter:drop-shadow(0 2px 2px rgba(45,25,6,.4))}
+.acb.card{background:none;border:0;border-image:none;padding:2px 0;gap:4px}.acb .lab{font-size:15px}
+.shd{width:112px;height:144px;background:url(ecu.webp) center/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(45,25,6,.5))}.shd svg{display:none}
+.shd b{font-size:50px;margin-top:-14px}
+.acb.up .shd{filter:drop-shadow(0 0 9px #2F7BE0) drop-shadow(0 4px 4px rgba(45,25,6,.5))}
+</style>
+<style>
+/* Suite du kit : cuir, lettrine, icônes, plaques, phylactère, écu au champ d'acier */
+#bar{background:#2A190E url(cuir.jpg) center 55%/100% auto}#fxbar{background:#2A190E url(cuir.jpg) center 38%/100% auto}
+#rc{background:#2A190E url(cuir.jpg) top center/100% auto;border:1px solid #140B05;border-radius:5px;padding-top:36px;box-shadow:0 12px 34px rgba(30,15,5,.65)}#rc .x{top:22px}
+.ini{width:48px;height:48px;margin-right:9px;background:url(lettrine.webp) center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;color:#FBE9B8;font-size:31px;text-shadow:0 1px 0 #3B0A05,0 0 6px rgba(60,10,5,.7);filter:drop-shadow(0 2px 2px rgba(45,25,6,.5))}
+.pip i{width:28px;height:28px;border:0;border-radius:0;box-shadow:none;clip-path:none;transform:none;background:center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(45,25,6,.55))}
+.pips.sm .pip i{width:20px;height:20px}
+.pip.di i,.k.di{background-image:url(ic-diamant.webp)}.pip.cr i,.k.cr{background-image:url(ic-croix.webp)}.pip.sq i,.k.sq{background-image:url(ic-carre.webp)}.pip.tz i,.k.tz{background-image:url(ic-pierre.webp)}
+.pip.ci i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6),transparent 44%),var(--c);box-shadow:0 0 0 2px #9C7A2E,0 1px 2px rgba(45,25,6,.5);filter:none}
+
+.pip.ci.off i{background:transparent;box-shadow:0 0 0 2px #9C7A2E;opacity:.65;filter:none}
+.k.di,.k.cr,.k.sq,.k.tz{width:19px;height:19px;border-radius:0;clip-path:none;transform:none;background:center/contain no-repeat}
+.k.di{background-image:url(ic-diamant.webp)}.k.cr{background-image:url(ic-croix.webp)}.k.sq{background-image:url(ic-carre.webp)}.k.tz{background-image:url(ic-pierre.webp)}
+.btn,.sv{border:1px solid transparent;border-radius:0;background:none;box-shadow:none;border-image:url(plaque.webp) 18 fill / 8px stretch;filter:drop-shadow(0 2px 1px rgba(45,25,6,.5))}
+.btn:active,.sv:active{transform:translateY(2px);box-shadow:none;filter:none}
+#bar .btn,#rc .ra .btn,#lb .btn{background:none;color:var(--ink);border-color:transparent;box-shadow:none}
+.btn.pri,#rc .ra .btn.pri,#lb .btn.pri{border-image:none;border:1px solid #4C0E08;border-radius:3px;background:linear-gradient(#A63021,#7B1C12);color:var(--rubric-ink);box-shadow:inset 0 0 0 1px rgba(235,208,131,.65)}
+.oathf{margin:0 -12px}.oathf figcaption{margin:0 12px 2px;text-align:center;color:var(--rubric);font-size:15px}
+.oathf svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(45,25,6,.45))}
+.ot{font:italic 400 41px var(--body);fill:#2A1C0F}
+.shd b{color:#F4E7C6;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 8px rgba(0,0,0,.4)}.acb.up .shd b{color:#CFE4FF}
+</style>
+<style>
+.ini{width:44px;height:44px;margin-right:1px;font-size:28px}.sh button{letter-spacing:.02em}
+.resg{display:block}
+.rl{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:6px 11px;border-top:1px solid var(--line)}
+.rl:first-child,.rl.np{border-top:0}.rl.np{min-height:0;padding-top:0;padding-bottom:11px}
+.rl .rn{flex:1 1 auto;min-width:0}.rl small{font-weight:400;font-style:italic;font-size:14px;color:var(--muted)}.rl .rn small{display:block}
+.rl .rv{margin:0;font-size:19px;flex:none}
+.rl .pips{margin:0;flex:none;flex-wrap:nowrap}.rl .pip{width:30px;height:34px}.rl .pips.sm{flex:1;justify-content:space-between}.rl .pips.sm .pip{width:21px;height:28px}
+.rl .stp{display:flex;gap:6px;flex:none}.rl .btn{min-height:36px;min-width:40px;padding:2px 10px;font-size:15.5px;flex:none}
+.rl .meter{flex:1;margin:0}
+.st{flex:none;display:inline-block;width:22px;height:22px;background:#E0A419;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.st.bd{background:#7A4FB5}.st.off{background:#6E5A3A;opacity:.35}.cost .st{width:17px;height:17px}.k.off{opacity:.3;filter:grayscale(1)}
+.tg{display:flex;align-items:center;gap:8px;font-size:15.5px;font-style:italic;color:var(--muted);min-height:36px;text-align:left}
+#rcb{display:grid;gap:10px}
+.rw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center}.rw.nt{grid-template-columns:minmax(0,1fr)}
+#rc .rw .tot{font-size:50px;min-width:60px;text-align:center}
+.rl2{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.rl2 .lb{font:400 14.5px/1.2 var(--sc);letter-spacing:.06em;color:var(--gold-hi)}#rc .rl2 .flag{font-size:16px}
+.rw[data-tone="good"] .tot,.rw[data-tone="good"] .flag{color:#BFDD8E!important}.rw[data-tone="bad"] .tot,.rw[data-tone="bad"] .flag{color:#F3A092!important}
+#rc .rd{line-height:1.65}
+.wb .btn{font-size:12.5px}
+</style>
+<style>
+/* symboles dépensés : une empreinte sombre dans le parchemin, la même pour tous */
+.pip.off i,.k.off{opacity:.26;filter:brightness(0);background-position:center;background-size:contain;background-repeat:no-repeat}
+.pip.ci.off i{background:#000;box-shadow:none;opacity:.24;filter:none}
+.st.off{background:#000;opacity:.24}
+.k.ci{width:17px;height:17px;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.6),transparent 44%),var(--c);box-shadow:0 0 0 1.5px #9C7A2E}.k.ci.off{background:#000;box-shadow:none}
+/* attaques : deux par ligne, un seul bouton, botte d'arme en étiquette */
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin-top:6px}
+.wp{position:relative;gap:8px;padding:20px 11px 11px}
+.wh{display:block}.wh b{display:block;font-size:18px;line-height:1.15}.wh small{display:block;font-size:14px}
+.tag{position:absolute;top:-12px;right:12px;padding:4px 8px;font-size:13px;background:#F4E4BE;border-color:var(--rubric);box-shadow:0 1px 2px rgba(45,25,6,.4)}
+.tag::after{content:"";position:absolute;inset:-10px -8px}
+.wa{display:flex;flex-wrap:wrap;justify-content:space-around;gap:0 8px;width:100%;padding:6px 4px;min-height:52px}
+.wa span{display:grid;justify-items:center;line-height:1.05}.wa b{font-size:18px}.wa small{font:400 12px/1.1 var(--sc);letter-spacing:.05em;color:var(--muted)}.wa .up b{color:var(--rubric)}
+/* jauges : rainure sombre cerclée de bronze, remplissage en émail */
+.meter{height:auto;margin-top:10px;padding:5px 6px;border:1px solid transparent;border-radius:0;overflow:visible;background:#2B1A0E;background-clip:padding-box;border-image:url(plaque.webp) 18 / 6px stretch;filter:drop-shadow(0 2px 1px rgba(45,25,6,.45))}
+.meter>i{height:10px;border-radius:2px;background:linear-gradient(180deg,#F0705E 0,#C0281B 38%,#8E1710 100%);box-shadow:inset 0 2px 0 rgba(255,235,215,.45),inset 0 -2px 2px rgba(60,0,0,.5),0 0 6px rgba(224,80,60,.55);min-width:0}
+.rl .meter{margin:0}
+</style>
+<style>
+main{padding-bottom:230px}
+#bar{padding:8px 12px}#qbar{justify-content:center;gap:11px;margin-bottom:9px}#qbar:empty{display:none}
+#bar .seg button{min-height:40px}#bar .btn{min-height:40px}
+.qs{position:relative;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#5E4027,#1B100A 74%);border:2px solid #A8822A;box-shadow:inset 0 0 0 2px #1A0F08,0 2px 3px rgba(0,0,0,.55);color:#EBD083}
+.qs:active{transform:translateY(2px)}
+.qs .gl svg{display:block;width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.qs .gl .f{fill:currentColor;stroke:none}
+.qs .gi{width:29px;height:29px;background:center/contain no-repeat}.qs .mono{font:600 20px/1 var(--frak)}
+.qs.on{border-color:var(--c);color:#FFF8E2;box-shadow:inset 0 0 0 2px #1A0F08,0 0 11px 4px var(--c);background:radial-gradient(circle at 35% 28%,#7A5632,#2A190E 74%)}
+.qs.no{opacity:.42}
+.qb{position:absolute;right:-6px;bottom:-5px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:#160D07;border:1px solid #A8822A;font:700 12.5px/1 var(--body);color:#EBD083;display:grid;place-items:center}
+.qb .st{width:12px;height:12px}.qb .k.di{width:13px;height:13px}
+#rc{bottom:128px;max-height:calc(100% - 150px);overflow:auto}
+#rc .ra{display:grid;grid-template-columns:1fr 1fr;gap:8px}#rc .ra .btn{min-height:40px;padding:4px 8px;font-size:15.5px;line-height:1.1}#rc .ra .btn:last-child:nth-child(odd){grid-column:1/-1}
+.rnote{font-size:14.5px;font-style:italic;line-height:1.3;color:var(--leather-muted)}
+.dv{font-style:italic;font-weight:400;font-size:13px;color:var(--rubric)}
+.pin{flex:none;width:11px;height:11px;margin:0 5px;background:#E0A419;transform:rotate(45deg)}.pin.off{background:#000;opacity:.26}
+</style>
+<style>
+main{padding-bottom:180px}#rc{bottom:78px;max-height:calc(100% - 100px)}
+#bar{padding:6px 10px}#bar>div{gap:6px}
+#qbar{display:flex;flex:1;min-width:0;justify-content:flex-start;gap:9px;margin:0;padding:7px 5px 8px;overflow-x:auto;scrollbar-width:none}#qbar::-webkit-scrollbar{display:none}
+#qbar::before,#qbar::after{content:"";flex:1}#qbar:empty{display:flex}
+.qs{width:46px;height:46px}
+.md{flex:none;width:54px;height:46px;text-align:center;font:700 15.5px/1 var(--body);color:var(--ink);border:1px solid transparent;border-image:url(plaque.webp) 18 fill / 8px stretch;filter:drop-shadow(0 2px 1px rgba(0,0,0,.55))}
+.md:active{transform:translateY(2px)}
+.md[aria-pressed="true"]{border-image:none;border-radius:4px;color:#FFF6DC;box-shadow:inset 0 0 0 1px rgba(235,208,131,.7)}
+.md[data-m="d"][aria-pressed="true"]{border-color:#4C0E08;background:linear-gradient(#B8382A,#7B1C12);filter:drop-shadow(0 0 7px #E0503C)}
+.md[data-m="a"][aria-pressed="true"]{border-color:#1F3A0C;background:linear-gradient(#5E8E30,#33591A);filter:drop-shadow(0 0 7px #8CCB4E)}
+.vl{display:grid;gap:12px;align-content:space-between;min-width:0}.vl .btn{width:100%}
+.hp{padding:10px 13px 12px}.hp .n{font-size:46px}.hp .of{font-size:20px}.hp .meter{margin-top:8px}
+</style>
+<style>
+/* PV et CA réunis */
+.vit{grid-template-columns:minmax(0,1fr);gap:14px}.vit>.btn{width:100%}
+.hpc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px 12px 15px}
+.hp{display:block;width:100%;padding:0;text-align:left}.hp .n{font-size:50px}
+.acb{display:grid;justify-items:center;gap:2px;padding:0}.acb:active{transform:translateY(2px)}
+.shd{width:92px;height:118px}.shd b{font-size:42px;margin-top:-12px}
+/* caractéristiques : tuiles enluminées */
+.abg{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.ab,.ab.on,.ab:active{background:none;border:0;border-image:none;box-shadow:none;padding:0;gap:3px}
+.ab .lab{font-size:14.5px;color:var(--rubric)}
+.at{width:100%;max-width:60px;aspect-ratio:1;display:grid;place-items:center;background:url(lettrine.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(45,25,6,.55));transition:transform .15s}
+.at b{font-size:22px;line-height:1;color:#FBE9B8;text-shadow:0 1px 0 #3B0A05,0 0 6px rgba(60,10,5,.8)}
+.ab .s{width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;font-size:15px;line-height:1;color:var(--muted)}
+.ab.on .at{transform:translateY(-3px);filter:drop-shadow(0 0 7px #E9B429) drop-shadow(0 3px 3px rgba(45,25,6,.55))}.ab.on .s{color:var(--rubric)}
+.ab:active .at{transform:translateY(2px)}
+/* résultats : attaque dans un d20, dégâts en rouge, composantes en petit */
+#rc .rw.atk .tot{width:60px;height:66px;min-width:60px;display:grid;place-items:center;font-size:30px;color:#F6EBCB;text-shadow:0 1px 0 #000;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 66'%3E%3Cpath d='M30 2 57 17.5v31L30 64 3 48.5v-31z' fill='%23160D07' fill-opacity='.6' stroke='%23EBD083' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M30 2 13 42h34zM3 17.5 13 42 30 64 47 42 57 17.5' fill='none' stroke='%23EBD083' stroke-opacity='.22' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#rc .rw.dmg .tot{font-size:58px;color:#FF7F62;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 16px rgba(255,90,55,.4)}
+.rw.dmg .lb{color:#FF9C84}
+#rc .rw.cmp .tot{font-size:24px;color:var(--leather-ink);text-shadow:none;opacity:.92}.rw.cmp .lb{color:var(--leather-muted)}
+.rw.cmp{border-left:2px solid rgba(255,127,98,.45);margin-left:28px;padding-left:2px}#rc .rw.cmp .tot{min-width:44px}
+#rcb{gap:9px}
+#rc .ra{grid-template-columns:repeat(2,minmax(0,1fr))}#rc .ra .btn{min-width:0;white-space:nowrap;gap:5px}#rc .ra .btn.wide{grid-column:1/-1}
+.ra .st{width:15px;height:15px}.ra .k.sq{width:17px;height:17px}
+</style>
+<style>
+/* caractéristiques : plaque de bronze en attendant le médaillon, score plus lisible */
+.at{background:none;border:1px solid transparent;border-image:url(plaque.webp) 18 fill / 9px stretch}
+.at b{font-size:24px;color:var(--ink);text-shadow:none}
+.ab .s{font-size:19px;font-weight:700;color:var(--ink)}.ab.on .s{color:var(--rubric)}
+.ab{gap:4px}#abp:empty{display:none}
+</style>
+<style>
+/* double cadre : bonus dans le grand, score dans le petit cartouche accroché dessous */
+.ab{gap:0}.ab .lab{margin-bottom:4px}
+.ab .s,.ab.on .s{position:relative;margin-top:-10px;min-width:34px;padding:2px 6px 1px;text-align:center;font-size:15.5px;font-weight:700;line-height:1.1;color:var(--ink);border:1px solid transparent;border-image:url(plaque.webp) 18 fill / 6px stretch;filter:drop-shadow(0 1px 1px rgba(45,25,6,.55))}
+.at b{font-size:25px;margin-top:-6px}
+</style>
+<style>
+/* caractéristiques : double cadre peint, bonus dans le médaillon, score dans le cartouche */
+.abg{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;justify-items:center}
+.abg .ab,.abg .ab.on,.abg .ab:active{position:relative;display:block;width:96px;aspect-ratio:.8359;padding:0;border:0;border-image:none;box-shadow:none;background:url(carac.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(45,25,6,.5))}
+.abg .ab.on{filter:drop-shadow(0 0 8px #E9B429) drop-shadow(0 3px 3px rgba(45,25,6,.5))}
+.abg .ab:active{transform:translateY(2px)}
+.abg .ab .lab,.abg .ab .at,.abg .ab .s,.abg .ab.on .s,.abg .ab.on .at,.abg .ab:active .at{position:absolute;left:0;right:0;width:auto;max-width:none;min-width:0;height:auto;margin:0;padding:0;border:0;border-image:none;background:none;box-shadow:none;filter:none;aspect-ratio:auto;display:block;text-align:center;transform:translateY(-50%);line-height:1}
+.abg .ab .lab{top:25.5%;font-size:13px;color:var(--rubric)}
+.abg .ab .at,.abg .ab.on .at,.abg .ab:active .at{top:47%}.abg .at b{font-size:32px;margin:0;color:var(--ink);text-shadow:0 1px 0 rgba(255,250,230,.6)}
+.abg .ab .s,.abg .ab.on .s{top:84.3%;font-size:15.5px;font-weight:700;color:var(--ink)}
+</style>
+<style>
+/* équipement */
+.atg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;justify-items:center;align-items:start}
+.ats{display:grid;justify-items:center;gap:5px;width:100%}.ats:active .am{transform:translateY(2px)}
+.am{width:86px;height:86px;display:grid;place-items:center;background:url(medaillon.webp) center/contain no-repeat;color:#4A2F10;filter:drop-shadow(0 3px 3px rgba(45,25,6,.5))}
+.am svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.am b{font:600 27px/1 var(--frak)}
+.an{font-size:14.5px;font-weight:700;line-height:1.15;text-align:center;text-wrap:balance}
+.ats.off .am{opacity:.38;filter:grayscale(.7)}.ats.off .an{font-weight:400;font-style:italic;color:var(--muted)}
+.lie{margin-left:auto;flex:none;font:400 13px/1 var(--sc);letter-spacing:.05em;color:var(--rubric);border:1px solid var(--rubric);border-radius:3px;padding:3px 7px}
+.txin{width:100%;font:700 18px/1.3 var(--body);padding:8px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--vel);color:inherit}
+#sheet textarea{min-height:140px}
+</style>
+<style>
+/* PV : boutons rapides entre le total et l'écu, jauge sur toute la largeur */
+.hpc{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"hp hq . ac" "m m m ac";gap:9px 14px}
+.hpc .hp{grid-area:hp}.hpc .acb{grid-area:ac}.hpc .meter{grid-area:m;margin:0}
+.hq{grid-area:hq;display:grid;grid-template-columns:44px 44px;gap:7px 6px}
+.hq .btn{min-height:34px;min-width:0;padding:2px 0;font-size:16.5px}
+.hp .n{font-size:46px}.hp .of{font-size:19px}.hp .tmp{margin-left:2px;font-size:17px}
+</style>
+<div id="aura" hidden></div>
+<div id="rc" hidden role="status" aria-live="polite"><button class="x" id="rcx" aria-label="Fermer le résultat">×</button><div class="rt"></div><div id="rcb"></div><div class="ra"></div></div>
+<nav id="bar" aria-label="Actions rapides"><div><button class="md" data-m="d" aria-pressed="false" aria-label="Désavantage au prochain d20">Dés.</button><div id="qbar"></div><button class="md" data-m="a" aria-pressed="false" aria-label="Avantage au prochain d20">Ava.</button></div></nav>
+<div id="sheet" hidden><div class="bk" id="sbk"></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sht"><button class="cl" id="scl" aria-label="Fermer">×</button><h3 id="sht"></h3><div id="shb" style="display:grid;gap:12px"></div></div></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Illustration de Korgun"><div class="im" id="lbim"></div><div class="row"><button class="btn pri" id="lbpick">Choisir une image</button><button class="btn" id="lbx">Fermer</button></div><input type="file" id="pfile" accept="image/*" hidden></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Le personnage (repris de la fiche papier) ---------- */
+const C={pb:3,hpMax:62,ac:18,hdMax:5,hdDie:10,lohMax:25,cdMax:2,stoneMax:3,spMax:14,dc:14,xpNext:14000,xpPrev:6500,
+  scores:{str:18,dex:10,con:14,int:8,wis:8,cha:16},saves:["wis","cha"],profs:["athletics","perception","intimidation","persuasion"]};
+const AB={str:["STR","Strength"],dex:["DEX","Dexterity"],con:["CON","Constitution"],int:["INT","Intelligence"],wis:["WIS","Wisdom"],cha:["CHA","Charisma"]};
+const SKILLS=[["acrobatics","Acrobatics","dex"],["animal","Animal Handling","wis"],["arcana","Arcana","int"],["athletics","Athletics","str"],["deception","Deception","cha"],["history","History","int"],["insight","Insight","wis"],["intimidation","Intimidation","cha"],["investigation","Investigation","int"],["medicine","Medicine","wis"],["nature","Nature","int"],["perception","Perception","wis"],["performance","Performance","cha"],["persuasion","Persuasion","cha"],["religion","Religion","int"],["sleight","Sleight of Hand","dex"],["stealth","Stealth","dex"],["survival","Survival","wis"]];
+const WEAPONS=[
+ {id:"trident",name:"Trident +1",sub:"Mêlée · perforant",atk:8,dn:1,dd:8,dm:7,ap:[[4,"STR"],[3,"maîtrise"],[1,"magie"]],dp:[[4,"STR"],[2,"Dueling"],[1,"magie"]],tag:"Topple"},
+ {id:"throw",name:"Jet de trident",sub:"Jet 6 / 18 m · perforant",atk:8,dn:1,dd:8,dm:7,ap:[[4,"STR"],[3,"maîtrise"],[1,"magie"]],dp:[[4,"STR"],[2,"Dueling"],[1,"magie"]],tag:"Topple"},
+ {id:"sword",name:"Longsword",sub:"Mêlée · tranchant",atk:7,dn:1,dd:8,dm:6,ap:[[4,"STR"],[3,"maîtrise"]],dp:[[4,"STR"],[2,"Dueling"]],tag:"Sap"},
+ {id:"handle",name:"Manche",sub:"Pole Strike · action bonus",atk:7,dn:1,dd:4,dm:6,ap:[[4,"STR"],[3,"maîtrise"]],dp:[[4,"STR"],[2,"Dueling"]]}];
+const MASTERY={Topple:"Botte d’arme. Quand tu touches, la cible fait une sauvegarde de Constitution DD 15 (8 + STR + maîtrise) ou tombe à terre.",Sap:"Botte d’arme. Quand tu touches, la cible a un désavantage à son prochain jet d’attaque avant le début de ton prochain tour."};
+const MSHORT={Topple:"Si tu touches : Topple, sauvegarde de CON DD 15 ou à terre.",Sap:"Si tu touches : Sap, désavantage à sa prochaine attaque."};
+const GLY={sacred:'<path d="M12 22V4M5 4v5a7 7 0 0 0 14 0V4M3.4 6 5 3.6 6.6 6M10.4 4.4 12 2l1.6 2.4M17.4 6 19 3.6 20.6 6"/>',
+ favor:'<circle cx="12" cy="12" r="3.2" class="f"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8"/>',
+ bless:'<path class="f" d="M12 2.5l1.9 5.1 5.1 1.9-5.1 1.9L12 16.5l-1.9-5.1L5 9.5l5.1-1.9zM5.5 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9zM18.5 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/>',
+ sof:'<path d="M12 3l7 2.5V11c0 5-3 8.500-7 10-4-1.500-7-5-7-10V5.500z"/><path d="M12 8v7M8.500 11.500h7"/>',
+ dsmite:'<path d="M12 2.500 14 6v8h3.500M6.500 14H10V6l2-3.500M12 14v7.500M9.500 18.500h5"/>',
+ tsmite:'<path class="f" d="M13.500 2 5 13.500h5.500L9.500 22 19 10h-5.500z"/>',
+ sense:'<path d="M2 12s3.800-6.500 10-6.500S22 12 22 12s-3.800 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800" class="f"/>',
+ large:'<path d="M12 3l6.500 7.500H14V21h-4V10.500H5.500z"/>',
+ aid:'<path d="M12 20.500S4.500 16 3 10.500A4.800 4.800 0 0 1 12 7.500a4.800 4.800 0 0 1 9 3C19.500 16 12 20.500 12 20.500z"/>'};
+const GIMG={loh:"ic-croix.webp",stone:"ic-pierre.webp"};
+const SPCOST={1:2,2:3};
+const FX={sacred:{name:"Sacred Weapon",note:"+3 aux attaques · 10 min"},bless:{name:"Bless",note:"+1d4 attaques et sauvegardes",conc:1},favor:{name:"Divine Favor",note:"+1d4 radiant aux dégâts · 1 min"},
+ sof:{name:"Shield of Faith",note:"+2 CA sur moi",conc:1},sofa:{name:"Shield of Faith",note:"+2 CA sur un allié",conc:1},pfeg:{name:"Protection from Evil and Good",note:"10 min",conc:1},sense:{name:"Divine Sense",note:"18 m · 10 min"},large:{name:"Large Form",note:"+3 m de vitesse, avantage aux tests de Force · 10 min"},aid:{name:"Aid",note:"+5 PV maximum · 8 h"}};
+const ITEMS=[
+ {id:"sacred",g:"action",name:"Sacred Weapon",sub:"Pendant l’action Attaque",cost:"cd",fx:"sacred",text:"Pendant 10 minutes, ajoute ton modificateur de CHA (+3) aux jets d’attaque avec cette arme. Les dégâts peuvent être normaux ou radiants. L’arme émet une lumière vive (6 m) et faible (12 m)."},
+ {id:"bless",g:"action",name:"Bless",spell:1,conc:1,up:1,fx:"bless",text:"Jusqu’à 3 créatures à 9 m ajoutent 1d4 à leurs jets d’attaque et de sauvegarde pendant 1 minute. Niveau supérieur : +1 créature par niveau."},
+ {id:"pfeg",g:"action",name:"Protection from Evil and Good",spell:1,conc:1,fx:"pfeg",text:"Une créature consentante touchée est protégée 10 minutes contre aberrations, célestes, élémentaires, fées, fiélons et morts-vivants : ils ont un désavantage pour l’attaquer et ne peuvent ni la charmer, ni l’effrayer, ni la posséder."},
+ {id:"aid",g:"action",name:"Aid",spell:2,fx:"aid",text:"Jusqu’à 3 créatures à 9 m gagnent +5 PV maximum et +5 PV actuels pendant 8 heures. Sort de serment, toujours préparé."},
+ {id:"zone",g:"action",name:"Zone of Truth",spell:2,text:"Sphère de 4,5 m de rayon à 18 m, pendant 10 minutes : une créature qui rate sa sauvegarde de Charisme (DD 14) ne peut pas mentir délibérément. Sort de serment, toujours préparé."},
+ {id:"steed",g:"action",name:"Find Steed",spell:2,free:"steed",text:"Invoque à 9 m une monture venue d’un autre plan, fidèle et intelligente. Une utilisation gratuite par repos long (Faithful Steed)."},
+ {id:"pole",g:"bonus",name:"Pole Strike",sub:"Après l’action Attaque",weapon:"handle",text:"Attaque de corps à corps avec le manche de l’arme. Jet d’attaque normal, mais le dé de dégâts est 1d4."},
+ {id:"loh",g:"bonus",name:"Lay on Hands",sub:"Au toucher",cost:"loh",text:"Rends des PV à une créature (toi compris) en puisant dans la réserve, ou dépense 5 points pour neutraliser un poison."},
+ {id:"dsmite",g:"bonus",name:"Divine Smite",spell:1,up:1,free:"smite",dmg:{n:2,d:8,type:"radiant"},foe:1,text:"Sur un coup au but : 2d8 dégâts radiants en plus, +1d8 contre un fiélon ou un mort-vivant. Niveau supérieur : +1d8 par niveau. Une utilisation gratuite par repos long."},
+ {id:"tsmite",g:"bonus",name:"Thunderous Smite",spell:1,up:1,dmg:{n:2,d:6,type:"tonnerre"},text:"Sur un coup au but : 2d6 dégâts de tonnerre en plus. La cible réussit une sauvegarde de Force (DD 14) ou est repoussée de 3 m et tombe à terre. Niveau supérieur : +1d6 par niveau."},
+ {id:"sense",g:"bonus",name:"Divine Sense",cost:"cd",fx:"sense",text:"Pendant 10 minutes, tu perçois l’emplacement des célestes, fiélons et morts-vivants dans un rayon de 18 m, ainsi que les lieux et objets consacrés ou profanés."},
+ {id:"favor",g:"bonus",name:"Divine Favor",spell:1,fx:"favor",text:"Pendant 1 minute, tes attaques avec une arme infligent 1d4 dégâts radiants en plus."},
+ {id:"sof",g:"bonus",name:"Shield of Faith",spell:1,conc:1,fx:"sof",text:"Pendant 10 minutes, une créature à 18 m gagne +2 à la CA."},
+ {id:"large",g:"bonus",name:"Large Form",cost:"large",fx:"large",text:"Tu deviens de taille Grande pendant 10 minutes : avantage aux tests de Force et +3 m de vitesse. Une fois par repos long."},
+ {id:"stone",g:"reaction",name:"Stone’s Endurance",sub:"Quand tu subis des dégâts",cost:"stone",text:"Réduis les dégâts subis de 1d12 + ton modificateur de CON (+2)."},
+ {id:"reactive",g:"reaction",name:"Reactive Strike",weapon:"trident",text:"Une attaque de corps à corps contre une créature qui entre dans l’allonge de ton arme."},
+ {id:"extra",g:"passive",name:"Extra Attack",text:"Deux attaques au lieu d’une quand tu prends l’action Attaque."},
+ {id:"powerful",g:"passive",name:"Powerful Build",text:"Avantage pour mettre fin à l’état Agrippé."},
+ {id:"dueling",g:"passive",name:"Dueling",text:"+2 aux dégâts des attaques de corps à corps à une main (déjà compté dans les dégâts)."},
+ {id:"tough",g:"passive",name:"Tough",text:"+2 PV maximum par niveau (déjà compté dans les 62 PV)."}];
+const FXC={sacred:"#E3A400",bless:"#2F7BE0",favor:"#E8641A",sof:"#5B93D6",sofa:"#5B93D6",pfeg:"#8A4FD0",sense:"#17A99A",large:"#8A6032",aid:"#4E9E2E"};
+const GROUPS=[["action","Action"],["bonus","Action bonus"],["reaction","Réaction"],["passive","Passif"]];
+const COSTK={cd:["di","var(--cd)"],loh:["cr","var(--heal)"],stone:["tz","var(--stone)"],sp:["sq","var(--sp)"],large:["ci","var(--accent)"]};
+
+/* ---------- Petits outils ---------- */
+const $=s=>document.querySelector(s);
+function h(tag,props,...kids){const e=document.createElement(tag);
+  if(props)for(const k in props){const v=props[k];if(v==null||v===false)continue;
+    if(k==="class")e.className=v;else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else if(k==="style")e.style.cssText=v;else e.setAttribute(k,v===true?"":v);}
+  for(const c of kids.flat(3)){if(c==null||c===false||c==="")continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const sg=n=>(n<0?"−":"+")+Math.abs(n);
+const fr=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const mod=k=>Math.floor((C.scores[k]-10)/2);
+const saveMod=k=>mod(k)+(C.saves.includes(k)?C.pb:0);
+const skillMod=s=>mod(s[2])+(C.profs.includes(s[0])?C.pb:0);
+const HPM=()=>C.hpMax+(S.fx.aid?5:0);
+const P=a=>a.map(x=>({v:x[0],label:x[1]}));
+const abParts=k=>[{v:mod(k),label:AB[k][0]}];
+const saveParts=k=>abParts(k).concat(C.saves.includes(k)?[{v:C.pb,label:"maîtrise"}]:[]);
+const skillParts=s=>abParts(s[2]).concat(C.profs.includes(s[0])?[{v:C.pb,label:"maîtrise"}]:[]);
+const part=f=>[f.v<0?" − ":" + ",h("span",{class:"pt"},h("b",null,Math.abs(f.v))," "+f.label)];
+function acInfo(){const eq=S.items.filter(i=>i.eq),arm=eq.find(i=>i.kind==="armor"&&IDEF[i.id]),sh=eq.find(i=>i.kind==="shield"&&IDEF[i.id]),base=arm?IDEF[arm.id].ac:10+mod("dex");
+  return {arm,sh,base,heavy:!!(arm&&IDEF[arm.id].heavy),total:base+(sh?IDEF[sh.id].bonus:0)+(S.fx.sof?2:0)};}
+function rnd(d){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%d+1;}
+
+/* ---------- État (ce qui change en jeu) ---------- */
+const DEF={hp:62,temp:0,hd:5,loh:25,cd:2,stone:3,sp:14,smite:1,steed:1,large:1,insp:0,bard:0,ds:0,df:0,gp:625,xp:6600,fx:{},conc:null,notes:"",portrait:null,at:0};
+const LIM={hp:C.hpMax+5,temp:999,hd:C.hdMax,loh:C.lohMax,cd:C.cdMax,stone:C.stoneMax,sp:C.spMax,smite:1,steed:1,large:1,insp:1,bard:12,ds:3,df:3,gp:9999999,xp:9999999};
+const DEFITEMS=[
+ {id:"chainmail",name:"Chain Mail",kind:"armor",eq:true,att:false,desc:"Armure lourde. CA 16, la Dextérité ne s’y ajoute pas. Désavantage aux tests de Stealth. Force 13 requise."},
+ {id:"shield",name:"Bouclier",kind:"shield",eq:true,att:false,desc:"+2 à la CA. Occupe une main."},
+ {id:"trident1",name:"Trident +1",kind:"weapon",eq:true,att:true,desc:"Arme de mêlée. 1d8 perforant (1d10 à deux mains), lancer 6 / 18 m, botte Topple. +1 aux jets d’attaque et de dégâts."},
+ {id:"longsword",name:"Longsword",kind:"weapon",eq:true,att:false,desc:"Arme de mêlée. 1d8 tranchant (1d10 à deux mains), botte Sap."},
+ {id:"pelerine",name:"Pèlerine d’ambre supérieure",kind:"worn",eq:true,att:false,desc:"Cape très imperméable. Effet mineur."},
+ {id:"pendentif",name:"Pendentif hommage",kind:"worn",eq:true,att:false,desc:""},
+ {id:"magma",name:"Trident Magma",kind:"weapon",eq:false,att:false,desc:"Effet mineur, plus utilisé."},
+ {id:"potambre",name:"Pot d’ambre « Grande Réserve »",kind:"misc",eq:false,att:false,desc:""}];
+const IDEF={chainmail:{ac:16,heavy:1},shield:{bonus:2}},KINDS={armor:"Armure",shield:"Bouclier",weapon:"Arme",worn:"Objet porté",misc:"Objet"};
+function normItems(a){if(!Array.isArray(a))a=DEFITEMS;const out=[];
+  for(const x of a.slice(0,60)){if(!x||typeof x!=="object"||typeof x.id!=="string"||!/^[a-z0-9]{1,24}$/.test(x.id)||out.some(o=>o.id===x.id))continue;
+    out.push({id:x.id,name:String(x.name||"Objet").slice(0,60),kind:KINDS[x.kind]?x.kind:"misc",eq:!!x.eq,att:!!x.att,desc:String(x.desc||"").slice(0,2000)});}
+  let n=0;out.forEach(o=>{if(o.att&&++n>3)o.att=false;});return out;}
+function normalize(d){const o=Object.assign({},DEF,{fx:{},items:normItems(d&&d.items)});if(!d||typeof d!=="object")return o;
+  for(const k in LIM)if(Number.isFinite(d[k]))o[k]=clamp(Math.round(d[k]),0,LIM[k]);
+  if(d.fx&&typeof d.fx==="object")for(const k in FX)if(d.fx[k])o.fx[k]=1;
+  o.hp=Math.min(o.hp,C.hpMax+(o.fx.aid?5:0));if(![6,8,10,12].includes(o.bard))o.bard=0;
+  o.conc=(typeof d.conc==="string"&&FX[d.conc]&&FX[d.conc].conc&&o.fx[d.conc])?d.conc:null;
+  o.notes=typeof d.notes==="string"?d.notes.slice(0,20000):"";
+  o.portrait=(typeof d.portrait==="string"&&/^[A-Za-z0-9_.~:@+-]{1,200}$/.test(d.portrait))?d.portrait:null;
+  o.at=Number.isFinite(d.at)?d.at:0;return o;}
+const LS="fiche.korgun.";
+function lsGet(k){try{return localStorage.getItem(LS+k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(LS+k,v);}catch(e){}}
+let S=normalize((()=>{try{return JSON.parse(lsGet("state"));}catch(e){return null;}})());
+let ui=(()=>{try{return Object.assign({closed:{}},JSON.parse(lsGet("ui"))||{});}catch(e){return {closed:{}};}})();
+if(!Array.isArray(ui.quick))ui.quick=["sacred","favor","bless","loh"];
+let mode="n",openItem=null,localPortrait=lsGet("portrait"),hist=[];const sel={};
+
+/* ---------- Sauvegarde : cet appareil d'abord, puis la base partagée si elle répond ---------- */
+let ref=null,serverSeen=false,dirty=false,writing=false,readOnly=false,wt=null;
+function setSync(t){$("#sync").textContent=t;}
+function commit(quiet){S.at=Date.now();lsSet("state",JSON.stringify(S));if(!quiet)renderAll();dirty=true;schedule(quiet?1200:500);}
+function schedule(ms){clearTimeout(wt);wt=setTimeout(flush,ms);}
+async function flush(){if(!ref||!serverSeen||writing||!dirty||readOnly)return;writing=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(S)));setSync("Synchronisé sur tous tes appareils.");}
+  catch(e){if(e&&e.code==="invalid_argument"){readOnly=true;setSync("Lecture seule : tes changements restent sur cet appareil.");}
+    else{dirty=true;writing=false;setSync("Hors ligne : enregistré sur cet appareil, nouvel essai au prochain changement.");return;}}
+  writing=false;if(dirty&&!readOnly)schedule(400);}
+async function initSync(){
+  const use=window.claude&&typeof window.claude.use==="function"?n=>window.claude.use(n).catch(()=>null):null;
+  if(!use)return;const db=await use("db");if(!db)return;
+  try{ref=db.doc("sheets/korgun");}catch(e){ref=null;return;}
+  setSync("Connexion à la sauvegarde partagée…");
+  const timer=setTimeout(()=>{if(!serverSeen)setSync("Sauvegarde partagée injoignable pour l’instant : enregistré sur cet appareil.");},10000);
+  ref.onSnapshot(snap=>{const m=snap.metadata||{};if(m.hasPendingWrites)return;
+    const d=snap.exists?snap.data():null;
+    if(d&&Number.isFinite(d.at)&&d.at>S.at){S=normalize(d);dirty=false;lsSet("state",JSON.stringify(S));renderAll();}
+    if(!m.fromCache){if(!serverSeen){serverSeen=true;clearTimeout(timer);}
+      if(!readOnly)setSync("Synchronisé sur tous tes appareils.");
+      if(S.at&&(!d||!(d.at>=S.at)))dirty=true;if(dirty)schedule(300);}
+  },()=>{clearTimeout(timer);ref=null;setSync("Sauvegarde partagée indisponible : enregistré sur cet appareil.");});
+}
+
+/* ---------- Carte de résultat et jets ---------- */
+const rc=$("#rc");
+function card({title,rows=null,total=null,flag=null,tone=null,detail=[],notes=[],actions=[],log=true}){
+  if(!rows)rows=[{total,flag,tone,detail}];rc.hidden=false;rc.querySelector(".rt").textContent=title;
+  $("#rcb").replaceChildren(...rows.map(r=>{const d=h("div",{class:"rd"},[r.detail||[]]);
+    if(log&&r.total!=null)hist.unshift({title:title+(r.label?" · "+r.label:""),total:r.total,text:d.textContent});
+    return h("div",{class:"rw"+(r.kind?" "+r.kind:"")+(r.total==null?" nt":""),"data-tone":r.tone||""},r.total!=null?h("span",{class:"tot num"},r.total):null,
+      h("div",{class:"rx"},(r.label||r.flag)?h("div",{class:"rl2"},r.label?h("span",{class:"lb"},r.label):null,r.flag?h("span",{class:"flag"},r.flag):null):null,d));}),
+    ...notes.filter(Boolean).map(n=>h("p",{class:"rnote"},n)));
+  hist.length=Math.min(hist.length,30);
+  const ra=rc.querySelector(".ra");ra.replaceChildren(...actions.filter(Boolean).map(a=>h("button",{class:"btn"+(a.pri?" pri":"")+(a.wide?" wide":""),disabled:a.dis,onclick:a.fn},a.label)));
+  ra.querySelectorAll(".btn").forEach(b=>{let f=15.5;while(b.scrollWidth>b.clientWidth+1&&f>11){f-=.5;b.style.fontSize=f+"px";}});
+  rc.classList.remove("pop");void rc.offsetWidth;rc.classList.add("pop");}
+function setMode(m){mode=m;document.querySelectorAll("#bar .md").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));}
+function die(label,val,cls,note){return h("span",{class:"die"+(cls?" "+cls:"")},label+" ",h("b",null,val),note?h("em",null," "+note):null);}
+function d20({title,label=null,kind=null,flat=[],dice=[],dc=null,after=null,more=null,notes=null,auto=null,again}){
+  const um=mode;setMode("n");auto=auto||{};const adv=um==="a"||!!auto.adv,dis=um==="d"||!!auto.dis;
+  const st={a:rnd(20),b:rnd(20),md:adv&&dis?"n":adv?"a":dis?"d":"n",bard:null,dv:dice.map(x=>rnd(x.d)),first:true};
+  const forced=(st.md==="d"&&auto.dis&&um!=="d")||(st.md==="a"&&auto.adv&&um!=="a");
+  const calc=()=>{const nat=st.md==="a"?Math.max(st.a,st.b):st.md==="d"?Math.min(st.a,st.b):st.a;let total=nat;
+    const det=[h("span",{class:"die"},"d20 ",h("b",null,nat),st.md==="n"?null:h("s",null," "+(nat===st.a?st.b:st.a)))];
+    flat.forEach(f=>{total+=f.v;det.push(...part(f));});
+    dice.forEach((x,i)=>{total+=st.dv[i];det.push(" + ",die("d"+x.d,st.dv[i],null,x.label));});
+    if(st.bard){total+=st.bard.v;det.push(" + ",die("d"+st.bard.d,st.bard.v,null,"barde"));}return {nat,total,det};};
+  const show=()=>{const c=calc();let flag=c.nat===20?"20 naturel":c.nat===1?"1 naturel":null,tone=c.nat===20?"good":c.nat===1?"bad":null;
+    if(dc!=null){const ok=c.total>=dc;flag=(ok?"Réussite":"Échec")+" · DD "+dc;tone=ok?"good":"bad";}
+    const nt=[];
+    if(adv&&dis)nt.push("Avantage et désavantage s’annulent"+(auto.dis?" ("+auto.dis+")":auto.adv?" ("+auto.adv+")":"")+".");
+    else if(forced&&st.md!=="n")nt.push((st.md==="d"?"Désavantage appliqué : "+auto.dis:"Avantage appliqué : "+auto.adv)+".");
+    if(notes)nt.push(...notes());
+    card({title:title+(st.md==="a"?" · avantage":st.md==="d"?" · désavantage":""),log:st.first,notes:nt,
+      rows:[{label,kind,total:c.total,flag,tone,detail:c.det},...(more?more(c.nat):[])],
+      actions:[...(after?after(c.nat,show):[]),
+        forced&&st.md!=="n"?{label:st.md==="d"?"Ignorer le désavantage":"Ignorer l’avantage",wide:1,fn:()=>{st.md="n";show();}}:null,
+        S.bard&&!st.bard?{label:"+ d"+S.bard+" bardique",fn:()=>{st.bard={d:S.bard,v:rnd(S.bard)};S.bard=0;commit();show();}}:null,
+        S.insp?{label:"Inspiration : relancer",fn:()=>{S.insp=0;commit();again();}}:null,{label:"Relancer",fn:again}]});st.first=false;};
+  show();return calc().total;}
+function rules(kind,key){const auto={},notes=[];
+  if(kind==="skill"&&key==="stealth"&&acInfo().heavy)auto.dis="armure lourde";
+  if(S.fx.large&&((kind==="ab"&&key==="str")||(kind==="skill"&&key==="athletics")))auto.adv="Large Form";
+  if((kind==="skill"&&(key==="athletics"||key==="acrobatics"))||(kind==="ab"&&(key==="str"||key==="dex")))notes.push("Powerful Build : avantage si c’est pour mettre fin à une saisie.");
+  return {auto,notes};}
+function check(title,parts,kind,rule){rule=rule||{};const dice=S.fx.bless&&kind==="save"?[{d:4,label:"Bless"}]:[];d20({title,flat:parts,dice,auto:rule.auto,notes:()=>rule.notes||[],again:()=>check(title,parts,kind,rule)});}
+function dmgNew(groups){return groups.map(g=>Object.assign({},g,{r:Array.from({length:g.n},()=>rnd(g.d))}));}
+function dmgBuild(gs,parts,crit){let total=0;const det=[];
+  gs.forEach((g,i)=>{total+=g.r.reduce((x,y)=>x+y,0);if(i)det.push(" + ");
+    if(crit){total+=g.n*g.d;det.push(die("max "+g.n+"d"+g.d,g.n*g.d)," + ");}
+    det.push(die(g.n+"d"+g.d,g.r.join(" + "),null,g.label));});
+  (parts||[]).forEach(f=>{total+=f.v;det.push(...part(f));});return {total,detail:det};}
+function rollDmg({title,groups,parts=[],flag=null,crit=false,kind=null,actions=[]}){const d=dmgBuild(dmgNew(groups),parts,crit);card({title,rows:[{kind,total:d.total,flag:flag||(crit?"Critique":null),detail:d.detail}],actions});}
+function dmgGroups(w){const g=[{n:w.dn,d:w.dd}];if(S.fx.favor)g.push({n:1,d:4,label:"Divine Favor"});return g;}
+const canPay=it=>!!(it.free&&S[it.free])||S.sp>=SPCOST[it.spell];
+function pay(it){if(it.free&&S[it.free]){S[it.free]=0;return "free";}if(S.sp>=SPCOST[it.spell]){S.sp-=SPCOST[it.spell];return it.spell;}return null;}
+function attack(w,when){const noSm=when==="react"?"Attaque de réaction : pas de smite hors de ton tour.":w.id==="handle"?"Pole Strike utilise ton action bonus : pas de smite sur ce coup.":null;const flat=P(w.ap).concat(S.fx.sacred?[{v:3,label:"Sacred Weapon"}]:[]),dice=S.fx.bless?[{d:4,label:"Bless"}]:[],st={crit:null,dg:null,sm:null};
+  d20({title:w.name+(when==="react"?" · réaction":""),label:"Attaque",kind:"atk",flat,dice,again:()=>attack(w,when),
+    notes:()=>[w.tag?MSHORT[w.tag]:null,noSm,st.sm&&st.sm.it.id==="tsmite"?"Thunderous Smite : sauvegarde de Force DD 14, sinon repoussée de 3 m et à terre.":null].filter(Boolean),
+    more:nat=>{if(st.crit===null){st.crit=nat===20;st.dg=dmgNew(dmgGroups(w));}
+      const d=dmgBuild(st.dg,P(w.dp),st.crit),c=st.crit?" critiques":"";
+      if(!st.sm)return [Object.assign({kind:"dmg",label:"Dégâts"+c},d)];
+      const x=dmgBuild(st.sm.g,null,st.crit);
+      return [{kind:"dmg",label:"Dégâts totaux"+(st.crit?" · critique":""),total:d.total+x.total},Object.assign({kind:"cmp",label:"Arme"},d),Object.assign({kind:"cmp",label:st.sm.it.name+(st.sm.how==="free"?" · gratuit":"")},x)];},
+    after:(nat,show)=>[st.crit?null:{label:"Critique",fn:()=>{st.crit=true;show();}},
+      ...(st.sm||noSm?[]:ITEMS.filter(i=>i.dmg).map(it=>({label:[it.name+" ",it.free&&S[it.free]?h("i",{class:"st"}):[SPCOST[it.spell],h("i",{class:"k sq"})]],dis:!canPay(it),
+        fn:()=>{const how=pay(it);if(!how)return;commit();st.sm={it,how,g:dmgNew([{n:it.dmg.n,d:it.dmg.d,label:it.dmg.type}])};show();}}))),
+      st.sm&&st.sm.it.foe&&!st.sm.foe?{label:"Fiélon ou mort-vivant : +1d8",wide:1,fn:()=>{st.sm.foe=1;st.sm.g.push(...dmgNew([{n:1,d:8,label:"fiélon / mort-vivant"}]));show();}}:null]});}
+
+/* ---------- Effets, PV, ressources ---------- */
+function startFx(id){const f=FX[id];if(f.conc){if(S.conc&&S.conc!==id)delete S.fx[S.conc];S.conc=id;}if(id==="sof")delete S.fx.sofa;if(id==="sofa")delete S.fx.sof;S.fx[id]=1;}
+function endFx(id){delete S.fx[id];if(S.conc===id)S.conc=null;S.hp=Math.min(S.hp,HPM());}
+function hurt(n){if(n<=0)return;const t=Math.min(S.temp,n);S.temp-=t;S.hp=Math.max(0,S.hp-(n-t));const conc=S.conc;
+  if(S.hp===0&&conc)endFx(conc);commit();afterHurt(n,conc,null);}
+let qd=0,qc=null,qt=null;
+function quickHp(n){if(n>0){heal(n);commit();return;}
+  const d=-n,t=Math.min(S.temp,d);if(!qd)qc=S.conc;qd+=d;S.temp-=t;S.hp=Math.max(0,S.hp-(d-t));if(S.hp===0&&S.conc)endFx(S.conc);commit();
+  clearTimeout(qt);qt=setTimeout(()=>{const tot=qd;qd=0;afterHurt(tot,qc,null);},1300);}
+function afterHurt(n,conc,red){const dc=clamp(Math.floor(n/2),10,30),live=conc&&S.conc===conc&&n>0;
+  const notes=[(red?"Dégâts ramenés à "+n:n+" dégâts subis")+" · "+S.hp+" / "+HPM()+" PV.",S.hp===0?"Korgun est à 0 PV : les sauvegardes contre la mort sont sous les points de vie."+(conc?" Concentration perdue.":""):null,live?"Concentration sur "+FX[conc].name+" : sauvegarde de CON DD "+dc+".":null];
+  const actions=[!red&&S.stone>0?{label:"Stone’s Endurance",fn:()=>{S.stone--;const r=rnd(12),v=Math.min(n,r+mod("con"));heal(v);commit();afterHurt(n-v,conc,{r,v});}}:null,
+    live?{label:"Sauvegarde de concentration",pri:true,wide:1,fn:()=>concSave(dc)}:null];
+  if(red)card({title:"Stone’s Endurance · dégâts réduits de",total:red.v,detail:[die("1d12",red.r),...part({v:mod("con"),label:"CON"})],notes,actions});
+  else card({title:S.hp===0?"Korgun tombe":"Dégâts subis",notes,actions});}
+function concSave(dc){const dice=S.fx.bless?[{d:4,label:"Bless"}]:[];const tot=d20({title:"Concentration · sauvegarde de CON",flat:saveParts("con"),dice,dc,again:()=>concSave(dc)});
+  if(tot<dc&&S.conc){endFx(S.conc);commit();}}
+function heal(n){if(n<=0)return 0;const b=S.hp;if(S.hp===0){S.ds=0;S.df=0;}S.hp=Math.min(HPM(),S.hp+n);return S.hp-b;}
+function spend(key,n){if(S[key]<n)return false;S[key]-=n;return true;}
+function useItem(it){
+  if(it.id==="sacred"||it.id==="sense"){if(!spend("cd",1))return;startFx(it.fx);commit();card({title:it.name,detail:"Actif. Channel Divinity : "+S.cd+" / "+C.cdMax+"."});}
+  else if(it.id==="stone"){if(!spend("stone",1))return;commit();rollDmg({title:"Stone’s Endurance · dégâts réduits de",groups:[{n:1,d:12}],parts:abParts("con"),actions:[]});}
+  else if(it.id==="large"){if(!spend("large",1))return;startFx("large");commit();card({title:it.name,detail:"Actif pendant 10 minutes : vitesse 13,5 m, avantage aux tests de Force."});}
+  else if(it.id==="loh")lohSheet();}
+function cast(it,how,opt){const lvl=how==="free"?it.spell:how;
+  if(how==="free"){if(!spend(it.free,1))return;}else if(!spend("sp",SPCOST[lvl]))return;
+  const ally=opt&&opt.ally,fx=it.id==="sof"&&ally?"sofa":it.id==="aid"&&ally?null:it.fx;
+  const prev=S.conc;if(fx)startFx(fx);const repl=fx&&FX[fx].conc&&prev&&prev!==fx?"Remplace ta concentration sur "+FX[prev].name+". ":"";if(fx==="aid")S.hp=Math.min(HPM(),S.hp+5);commit();const left="Spell points : "+S.sp+" / "+C.spMax+".";
+  if(it.dmg){const s=sel[it.id]||{},g=[{n:it.dmg.n+(lvl-it.spell)+(s.foe?1:0),d:it.dmg.d,label:it.dmg.type}];
+    rollDmg({title:it.name+(lvl>it.spell?" niv. "+lvl:"")+(s.crit?" · critique":""),groups:g,crit:!!s.crit,kind:"dmg",flag:how==="free"&&!s.crit?"Gratuit":null,actions:[]});}
+  else card({title:it.name,flag:how==="free"?"Gratuit":null,detail:(fx&&FX[fx].conc?"Lancé, concentration en cours. ":"Lancé. ")+repl+left});}
+
+/* ---------- Feuilles (panneaux du bas) ---------- */
+const sheet=$("#sheet");
+function openSheet(title,build){$("#sht").textContent=title;const b=$("#shb");b.replaceChildren();build(b);sheet.hidden=false;}
+function closeSheet(){sheet.hidden=true;}
+function numSheet(title,val,max,cb){openSheet(title,p=>{const inp=h("input",{id:"numin",class:"numin",type:"number",inputmode:"numeric",min:0,max,value:val,"aria-label":title});
+  const ok=()=>{cb(clamp(parseInt(inp.value,10)||0,0,max));closeSheet();};inp.addEventListener("keydown",e=>{if(e.key==="Enter")ok();});
+  p.append(inp,h("div",{class:"row"},h("button",{class:"btn pri",onclick:ok},"Enregistrer"),h("button",{class:"btn",onclick:closeSheet},"Annuler")));});}
+function hpSheet(){openSheet("Points de vie",p=>{const inp=h("input",{id:"hpamt",class:"numin",type:"number",inputmode:"numeric",min:0,placeholder:"0","aria-label":"Montant"});
+  const v=()=>Math.max(0,parseInt(inp.value,10)||0);
+  p.append(h("p",{class:"mut"},S.hp+" / "+HPM()+" PV"+(S.temp?" · "+S.temp+" temporaires":"")),inp,
+   h("div",{class:"row"},[1,5,10].map(n=>h("button",{class:"btn",onclick:()=>{inp.value=v()+n;}},"+"+n)),h("button",{class:"btn",onclick:()=>{inp.value="";}},"Effacer")),
+   h("div",{class:"row"},h("button",{class:"btn bad",onclick:()=>{const n=v();closeSheet();hurt(n);}},"Dégâts"),h("button",{class:"btn good",onclick:()=>{const n=v();closeSheet();if(n){const g=heal(n);commit();card({title:"Soins",detail:"+"+g+" PV · "+S.hp+" / "+HPM()+" PV"});}}},"Soins")),
+   h("div",{class:"row"},h("button",{class:"btn",onclick:()=>{S.temp=v();commit();closeSheet();}},"Fixer les PV temporaires à ce montant")));});}
+function lohSheet(){let n=Math.min(5,S.loh);openSheet("Lay on Hands",p=>{const out=h("b",{class:"num"},n),set=x=>{n=clamp(x,0,S.loh);out.textContent=n;};
+  p.append(h("p",{class:"mut"},"Réserve : "+S.loh+" / "+C.lohMax+". Action bonus, au toucher."),
+   h("div",{class:"stepper"},h("button",{class:"btn","aria-label":"Moins",onclick:()=>set(n-1)},"−"),out,h("button",{class:"btn","aria-label":"Plus",onclick:()=>set(n+1)},"+")),
+   h("div",{class:"row"},[5,10].map(q=>h("button",{class:"btn",onclick:()=>set(q)},q)),h("button",{class:"btn",onclick:()=>set(HPM()-S.hp)},"Ce qu’il me manque"),h("button",{class:"btn",onclick:()=>set(S.loh)},"Tout")),
+   h("div",{class:"row"},h("button",{class:"btn pri",onclick:()=>{if(!n)return;S.loh-=n;const g=heal(n);commit();closeSheet();card({title:"Lay on Hands",detail:"Korgun récupère "+g+" PV. Réserve : "+S.loh+" / "+C.lohMax+"."});}},"Me soigner"),
+    h("button",{class:"btn",onclick:()=>{if(!n)return;S.loh-=n;commit();closeSheet();card({title:"Lay on Hands",detail:n+" PV rendus à un allié. Réserve : "+S.loh+" / "+C.lohMax+"."});}},"Soigner un allié")),
+   h("div",{class:"row"},h("button",{class:"btn",disabled:S.loh<5,onclick:()=>{S.loh-=5;commit();closeSheet();card({title:"Lay on Hands",detail:"Poison neutralisé. Réserve : "+S.loh+" / "+C.lohMax+"."});}},"Neutraliser un poison · 5 points")));});}
+function restSheet(long){openSheet(long?"Repos long":"Repos court",p=>{p.append(
+  h("p",null,long?"Remet à fond les points de vie, les dés de vie, les spell points, Lay on Hands, Channel Divinity, Stone Giant, Large Form et les sorts gratuits (Divine Smite, Find Steed). Met fin aux effets actifs.":"Rend 1 utilisation de Channel Divinity et met fin aux effets actifs, sauf Aid. Pour récupérer des PV, dépense des dés de vie depuis leur carte."),
+  h("div",{class:"row"},h("button",{class:"btn pri",onclick:()=>{const aid=S.fx.aid;S.fx={};S.conc=null;S.bard=0;if(!long&&aid)S.fx.aid=1;
+    if(long)Object.assign(S,{steed:1,large:1,hp:C.hpMax,temp:0,hd:C.hdMax,loh:C.lohMax,cd:C.cdMax,stone:C.stoneMax,sp:C.spMax,smite:1,ds:0,df:0});else S.cd=Math.min(C.cdMax,S.cd+1);
+    commit();closeSheet();card({title:long?"Repos long":"Repos court",detail:long?"Korgun est frais et dispos.":"Channel Divinity : "+S.cd+" / "+C.cdMax+"."});}},"Confirmer"),h("button",{class:"btn",onclick:closeSheet},"Annuler")));});}
+function traySheet(){openSheet("Dés libres",p=>{p.append(h("div",{class:"row"},[4,6,8,10,12,20,100].map(d=>h("button",{class:"btn",onclick:()=>{closeSheet();const r=rnd(d);card({title:"d"+d,total:r,detail:[die("d"+d,r)],actions:[]});}},"d"+d))),
+  h("div",{class:"lab"},"Derniers jets"),hist.length?h("div",{class:"hist"},hist.map(x=>h("div",null,h("b",{class:"num"},x.total),h("span",null,x.title,h("small",null," · "+x.text))))):h("p",{class:"mut"},"Aucun jet pour l’instant."));});}
+
+/* ---------- Rendu ---------- */
+function pips(key,max,shape,sm){return h("div",{class:"pips"+(sm?" sm":"")},Array.from({length:max},(_,i)=>{const on=i<S[key];
+  return h("button",{class:"pip "+shape+(on?"":" off"),"aria-label":on?"Dépenser":"Récupérer",onclick:()=>{S[key]=on?i:i+1;commit();}},h("i"));}));}
+function stepper(key,max){return h("span",{class:"stp"},h("button",{class:"btn","aria-label":"Retirer 1",disabled:S[key]<=0,onclick:()=>{S[key]--;commit();}},"−"),h("button",{class:"btn","aria-label":"Ajouter 1",disabled:S[key]>=max,onclick:()=>{S[key]++;commit();}},"+"));}
+function resCard(o){return h("div",{class:"res card"+(o.wide?" wide":""),style:"--c:"+o.c},
+  h("div",{class:"rh"},h("span",{class:"rn"},o.name),h("span",{class:"rv num"},S[o.key],h("i",null," / "+o.max))),o.body,
+  o.note||o.foot?h("div",{class:"rf"},h("span",null,o.note),o.foot):null);}
+function renderVitals(){
+  $("#hp").replaceChildren(h("span",{class:"top"},h("span",{class:"lab"},"Points de vie")),
+   h("span",{class:"top",style:"margin-top:7px"},h("span",{class:"n num"},S.hp),h("span",{class:"of num"},"/ "+HPM()),S.temp?h("span",{class:"tmp"},"+"+S.temp):null));
+  $("#hpm").firstChild.style.width=(100*S.hp/HPM())+"%";
+  const acb=$("#ac"),shd=h("span",{class:"shd"});shd.innerHTML=SHIELD;shd.append(h("b",{class:"num"},acInfo().total));
+  acb.classList.toggle("up",!!S.fx.sof);acb.replaceChildren(...[shd,S.fx.sof&&h("small",null,"Shield of Faith +2")].filter(Boolean));
+  const dead=$("#death");
+  if(S.hp===0){const line=(k,lab,c)=>h("div",{class:"pl",style:"--c:"+c},h("span",{style:"min-width:72px"},lab),pips(k,3,"ci"));
+    dead.replaceChildren(h("div",{class:"card death"},h("div",{class:"lab"},"Sauvegardes contre la mort"),line("ds","Réussites","var(--act)"),line("df","Échecs","var(--heal)"),
+     h("button",{class:"btn pri",style:"width:100%",onclick:deathSave},S.ds>=3?"Stabilisé":S.df>=3?"Mort":"Lancer le d20")));}
+  else dead.replaceChildren();
+  const pp=10+skillMod(SKILLS[11]);
+  const tile=(lab,v,fn,up)=>h(fn?"button":"div",{class:"tile"+(up?" up":""),onclick:fn},h("span",{class:"v num"},v),h("span",{class:"lab"},lab));
+  $("#tiles").replaceChildren(
+   tile("Initiative",sg(mod("dex")),()=>check("Initiative",abParts("dex"),"check")),
+   tile("Vitesse",[h("span",null,S.fx.large?"13,5":"10,5"),h("small",null," m")],null,S.fx.large),
+   tile("Maîtrise","+"+C.pb),
+   tile("DD des sorts",C.dc,()=>openSheet("DD de sauvegarde des sorts "+C.dc,p=>p.append(h("p",null,"8 + maîtrise (+3) + Charisma (+3). Attaque de sort : +6.")))),
+   tile("Perc. passive",pp,()=>openSheet("Perception passive "+pp,p=>p.append(h("p",null,"10 + Perception ("+sg(skillMod(SKILLS[11]))+").")))));
+  $("#fx").replaceChildren(...Object.keys(FX).filter(k=>S.fx[k]).map(k=>h("span",{class:"chip"},h("span",null,h("b",null,FX[k].name),h("small",null," "+FX[k].note+(S.conc===k?" · concentration":""))),
+   h("button",{class:"x","aria-label":"Mettre fin à "+FX[k].name,onclick:()=>{endFx(k);commit();}},"×"))));
+  const x=$("#xp");x.replaceChildren("Niveau 5 · "+fr(S.xp)+" / "+fr(C.xpNext)+" XP",h("i",null,h("b",{style:"width:"+clamp(100*(S.xp-C.xpPrev)/(C.xpNext-C.xpPrev),0,100)+"%"})));
+  $("#gpv").textContent=fr(S.gp);
+  const ta=$("#notes");if(document.activeElement!==ta&&ta.value!==S.notes)ta.value=S.notes;}
+function renderFx(){const on=Object.keys(FX).filter(k=>S.fx[k]),bar=$("#fxbar"),au=$("#aura");bar.hidden=au.hidden=!on.length;if(!on.length)return;
+  bar.replaceChildren(h("button",{class:"fxb","aria-label":"Effets actifs : voir et arrêter",onclick:fxSheet},on.map(k=>h("span",{style:"--c:"+FXC[k]},h("i"),FX[k].name,S.conc===k?h("em",null,"concentration"):null))));
+  for(let i=0;i<4;i++)au.style.setProperty("--a"+i,FXC[on[i%on.length]]+"B0");}
+function fxSheet(){openSheet("Effets actifs",p=>p.append(h("div",{class:"card li"},Object.keys(FX).filter(k=>S.fx[k]).map(k=>h("div",{class:"fxr"},h("span",null,h("b",null,FX[k].name),h("small",null,FX[k].note+(S.conc===k?" · concentration":""))),h("button",{class:"btn",onclick:()=>{endFx(k);commit();closeSheet();}},"Mettre fin"))))));}
+const fxOn=it=>!!(it.fx&&(S.fx[it.fx]||(it.id==="sof"&&S.fx.sofa)));
+function quickUse(it){
+  if(fxOn(it))return fxSheet();if(it.id==="loh")return lohSheet();
+  if(it.weapon)return attack(WEAPONS.find(w=>w.id===it.weapon),it.g==="reaction"?"react":null);
+  if(it.spell){if(!canPay(it))return card({title:it.name,notes:["Pas assez de spell points ("+S.sp+" restants)."]});return cast(it,it.free&&S[it.free]?"free":it.spell);}
+  if(it.cost){if(S[it.cost]<1)return card({title:it.name,notes:["Plus d’utilisation disponible."]});return useItem(it);}}
+function renderBar(){$("#qbar").replaceChildren(...ui.quick.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean).slice(0,6).map(it=>{const on=fxOn(it),ok=it.id==="loh"?S.loh>0:it.spell?canPay(it):it.cost?S[it.cost]>0:true;
+  let g;if(GIMG[it.id])g=h("i",{class:"gi",style:"background-image:url("+GIMG[it.id]+")"});else if(GLY[it.id]){g=h("span",{class:"gl"});g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+GLY[it.id]+'</svg>';}
+  else g=h("b",{class:"mono"},it.name.split(" ").filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join(""));
+  const bd=on?null:it.id==="loh"?S.loh:it.spell?(it.free&&S[it.free]?h("i",{class:"st"}):SPCOST[it.spell]):it.cost==="cd"?h("i",{class:"k di"}):null;
+  return h("button",{class:"qs"+(on?" on":"")+(ok||on?"":" no"),style:on?"--c:"+FXC[it.id==="sof"&&S.fx.sofa?"sofa":it.fx]:null,"aria-label":it.name+(on?" (actif)":""),title:it.name,onclick:()=>quickUse(it)},g,bd!=null?h("span",{class:"qb"},bd):null);}));}
+function setEq(it,on){it.eq=on;if(on&&(it.kind==="armor"||it.kind==="shield"))S.items.forEach(o=>{if(o!==it&&o.kind===it.kind)o.eq=false;});}
+function itemGlyph(it){if(/trident/i.test(it.name)){const g=h("span");g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+GLY.sacred+'</svg>';return g.firstChild;}
+  return h("b",null,it.name.replace(/[«»"’']/g," ").split(/\s+/).filter(w=>/^[A-Za-zÀ-ÿ]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join(""));}
+function itemRow(it){const d=it.desc.split(/[.\n]/)[0].trim();
+  return h("div",{class:"it"},h("button",{class:"ih",onclick:()=>itemSheet(it.id)},h("span",{class:"in"},it.name,h("small",null,d?(d.length>52?d.slice(0,50)+"…":d):KINDS[it.kind])),it.att?h("span",{class:"lie"},"lié"):null,h("i",{class:"chev"})));}
+function renderGear(){const att=S.items.filter(i=>i.att),eq=S.items.filter(i=>i.eq),bag=S.items.filter(i=>!i.eq),ord={armor:0,shield:1,weapon:2,worn:3,misc:4};eq.sort((a,b)=>ord[a.kind]-ord[b.kind]);
+  $("#gear").replaceChildren(
+   h("div",null,h("div",{class:"lab",style:"margin-bottom:6px"},"Objets liés · "+att.length+" / 3"),h("div",{class:"atg"},[0,1,2].map(n=>{const it=att[n];
+     return it?h("button",{class:"ats",onclick:()=>itemSheet(it.id)},h("span",{class:"am"},itemGlyph(it)),h("span",{class:"an"},it.name)):h("div",{class:"ats off"},h("span",{class:"am"}),h("span",{class:"an"},"Libre"));}))),
+   h("div",null,h("div",{class:"lab",style:"margin-bottom:8px"},"Équipé"),eq.length?h("div",{class:"card its"},eq.map(itemRow)):h("p",{class:"sub"},"Rien d’équipé.")),
+   h("div",null,h("div",{class:"lab",style:"margin-bottom:8px"},"Sac à dos"),bag.length?h("div",{class:"card its"},bag.map(itemRow)):h("p",{class:"sub"},"Le sac est vide."),
+     h("button",{class:"btn",style:"width:100%;margin-top:12px",disabled:S.items.length>=60,onclick:()=>{const it={id:"o"+Date.now().toString(36),name:"Nouvel objet",kind:"misc",eq:false,att:false,desc:""};S.items.push(it);commit();itemSheet(it.id);}},"Ajouter un objet")));}
+function itemSheet(id){const it=S.items.find(i=>i.id===id);if(!it)return;const nAtt=S.items.filter(i=>i.att).length;
+  openSheet(it.name,p=>{const nm=h("input",{id:"itname",class:"txin",type:"text",value:it.name,maxlength:60}),ta=h("textarea",{id:"itdesc",maxlength:2000,placeholder:"Description, effets, charges…"});ta.value=it.desc;
+    nm.addEventListener("input",()=>{it.name=nm.value.trim().slice(0,60)||"Objet";$("#sht").textContent=it.name;commit(true);renderGear();});
+    ta.addEventListener("input",()=>{it.desc=ta.value.slice(0,2000);commit(true);renderGear();});
+    let armed=false;const del=h("button",{class:"btn bad",onclick:()=>{if(!armed){armed=true;del.textContent="Confirmer la suppression";return;}S.items=S.items.filter(i=>i!==it);commit();closeSheet();}},"Supprimer l’objet");
+    p.append(h("p",{class:"sub"},KINDS[it.kind]+(it.eq?" · équipé":" · dans le sac")+(it.att?" · lié":"")),
+     h("label",{class:"lab",for:"itdesc"},"Description"),ta,h("label",{class:"lab",for:"itname"},"Nom"),nm,
+     h("div",{class:"row"},h("button",{class:"btn pri",onclick:()=>{setEq(it,!it.eq);commit();closeSheet();}},it.eq?"Ranger dans le sac":"Équiper"),
+      h("button",{class:"btn",disabled:!it.att&&nAtt>=3,onclick:()=>{it.att=!it.att;commit();closeSheet();}},it.att?"Délier":nAtt>=3?"3 objets déjà liés":"Lier à Korgun")),del);});}
+function deathSave(){if(S.ds>=3||S.df>=3||S.hp>0)return;const r=rnd(20);let flag,tone;
+  if(r===20){S.hp=1;S.ds=0;S.df=0;flag="20 naturel : Korgun se relève avec 1 PV";tone="good";}
+  else if(r===1){S.df=Math.min(3,S.df+2);flag="1 naturel : deux échecs";tone="bad";}
+  else if(r>=10){S.ds++;flag=S.ds>=3?"Réussite : stabilisé":"Réussite";tone="good";}
+  else{S.df++;flag=S.df>=3?"Échec : Korgun meurt":"Échec";tone="bad";}
+  commit();card({title:"Sauvegarde contre la mort",total:r,flag,tone,detail:[die("d20",r)],actions:[]});}
+function hitDie(){S.hd--;const r=rnd(C.hdDie),g=heal(r+mod("con"));commit();card({title:"Dé de vie",total:r+mod("con"),flag:"+"+g+" PV",tone:"good",detail:[die("d10",r),...part({v:mod("con"),label:"CON"})]});}
+function bardSheet(){openSheet("Inspiration bardique",p=>p.append(...[h("p",{class:"mut"},S.bard?"Tu as un d"+S.bard+" en réserve. Sur un résultat de d20, un bouton permet de l’ajouter.":"Quel dé le barde t’a-t-il donné ?"),
+  h("div",{class:"row"},[6,8,10,12].map(d=>h("button",{class:"btn"+(S.bard===d?" pri":""),onclick:()=>{S.bard=d;commit();closeSheet();}},"d"+d))),
+  S.bard?h("div",{class:"row"},h("button",{class:"btn pri",onclick:()=>{const d=S.bard,r=rnd(d);S.bard=0;commit();closeSheet();card({title:"Inspiration bardique",total:r,detail:[die("d"+d,r)]});}},"Lancer et dépenser"),h("button",{class:"btn",onclick:()=>{S.bard=0;commit();closeSheet();}},"Retirer")):null].filter(Boolean)));}
+function renderRes(){const rv=(k,max)=>h("span",{class:"rv num"},S[k],h("i",null," / "+max)),nm=(t,sm)=>h("span",{class:"rn"},t,sm?h("small",null,sm):null);
+  $("#res").replaceChildren(h("div",{class:"card its"},
+   h("div",{class:"rl",style:"--c:var(--sp)"},nm("Spell points","niv. 1 : 2 points · niv. 2 : 3"),rv("sp",C.spMax),stepper("sp",C.spMax)),
+   h("div",{class:"rl np"},pips("sp",C.spMax,"sq",1)),
+   h("div",{class:"rl",style:"--c:var(--heal)"},nm("Lay on Hands"),rv("loh",C.lohMax),stepper("loh",C.lohMax)),
+   h("div",{class:"rl np"},h("span",{class:"meter"},h("i",{style:"width:"+(100*S.loh/C.lohMax)+"%"})),h("button",{class:"btn",disabled:S.loh<=0,onclick:lohSheet},"Soigner")),
+   h("div",{class:"rl"},nm("Channel Divinity","+1 au repos court"),pips("cd",C.cdMax,"di")),
+   h("div",{class:"rl"},nm("Stone Giant"),pips("stone",C.stoneMax,"tz")),
+   h("div",{class:"rl",style:"--c:var(--act)"},nm("Dés de vie","1d10 + 2"),pips("hd",C.hdMax,"ci"),h("button",{class:"btn",disabled:S.hd<=0||S.hp>=HPM(),onclick:hitDie},"Lancer")),
+   h("button",{class:"rl","aria-pressed":String(!!S.insp),onclick:()=>{S.insp=S.insp?0:1;commit();}},h("i",{class:"st"+(S.insp?"":" off")}),nm("Inspiration héroïque"),h("small",null,S.insp?"disponible":"aucune")),
+   h("button",{class:"rl",onclick:bardSheet},h("i",{class:"st bd"+(S.bard?"":" off")}),nm("Inspiration bardique"),h("small",null,S.bard?"d"+S.bard+" en réserve":"aucune"))));}
+function renderAbil(){
+  $("#abg").replaceChildren(...Object.keys(AB).map(k=>h("button",{class:"ab"+(ui.ab===k?" on":""),"aria-expanded":String(ui.ab===k),"aria-label":AB[k][1]+" "+C.scores[k],onclick:()=>{ui.ab=ui.ab===k?null:k;lsSet("ui",JSON.stringify(ui));renderAbil();}},
+    h("span",{class:"lab"},AB[k][0]),h("span",{class:"at"},h("b",{class:"num"},sg(mod(k)))),h("span",{class:"s num"},C.scores[k]))));
+  const k=AB[ui.ab]?ui.ab:null,p=$("#abp");
+  if(!k)p.replaceChildren();
+  else{const m=mod(k),b=(label,val,pr,fn)=>h("button",{class:"btn",onclick:fn},h("span",{class:"bl"},h("i",{class:"dot"+(pr?" p":"")}),label),h("b",{class:"num"},sg(val)));
+    p.replaceChildren(h("div",{class:"card abp"},h("div",{class:"abh"},h("b",null,AB[k][1]+" "+C.scores[k]),h("span",{class:"sub"},"modificateur "+sg(m)+", maîtrise +"+C.pb+" sur les lignes marquées")),
+     h("div",{class:"profs"},b("Test",m,false,()=>check(AB[k][1]+" · test",abParts(k),"check",rules("ab",k))),b("Sauvegarde",saveMod(k),C.saves.includes(k),()=>check(AB[k][1]+" · sauvegarde",saveParts(k),"save")),
+      SKILLS.filter(x=>x[2]===k).map(x=>b(x[0]==="stealth"&&acInfo().heavy?[x[1],h("small",{class:"dv"}," désav.")]:x[1],skillMod(x),C.profs.includes(x[0]),()=>check(x[1],skillParts(x),"check",rules("skill",x[0])))))));}
+  $("#profs").replaceChildren(...SKILLS.filter(s=>C.profs.includes(s[0])).map(s=>h("button",{class:"btn",onclick:()=>check(s[1],skillParts(s),"check",rules("skill",s[0]))},h("span",null,s[1]),h("b",{class:"num"},sg(skillMod(s))))));}
+function weaponCard(w){const a=w.atk+(S.fx.sacred?3:0);
+  return h("div",{class:"wp card"},w.tag?h("button",{class:"tag","aria-label":"Botte d’arme "+w.tag,onclick:()=>openSheet(w.tag,p=>p.append(h("p",null,MASTERY[w.tag])))},w.tag):null,
+   h("div",{class:"wh"},h("b",null,w.name),h("small",null,w.sub)),
+   h("button",{class:"btn wa","aria-label":"Attaquer : "+w.name,onclick:()=>attack(w)},
+    h("span",{class:S.fx.sacred||S.fx.bless?"up":null},h("b",{class:"num"},sg(a)+(S.fx.bless?" +d4":"")),h("small",null,"attaque")),
+    h("span",{class:S.fx.favor?"up":null},h("b",{class:"num"},w.dn+"d"+w.dd+"+"+w.dm+(S.fx.favor?" +d4":"")),h("small",null,"dégâts"))));}
+function costChip(it){const k=[];
+  if(it.spell)k.push(SPCOST[it.spell],h("i",{class:"k sq"}));
+  if(it.free)k.push(h("i",{class:"st"+(S[it.free]?"":" off")}));
+  if(it.cost){const c=COSTK[it.cost];k.push(h("i",{class:"k "+c[0]+(it.cost==="large"&&!S.large?" off":"")}));}
+  return k.length?h("span",{class:"cost num",style:"--c:"+(it.spell?"var(--sp)":COSTK[it.cost][1])},k):null;}
+const mini=key=>h("button",{class:"tg",onclick:()=>{S[key]=S[key]?0:1;commit();}},h("i",{class:"st"+(S[key]?"":" off")}),S[key]?"Utilisation gratuite disponible":"Utilisation gratuite dépensée · toucher pour la rétablir");
+function itemBody(it){const out=[h("p",null,it.text)];const s=sel[it.id]||(sel[it.id]={lvl:it.spell||1});
+  if(it.spell){const cost=SPCOST[s.lvl],can=S.sp>=cost;
+    if(it.up)out.push(h("div",{class:"seg",role:"group","aria-label":"Niveau du sort"},[1,2].map(l=>h("button",{"aria-pressed":String(s.lvl===l),onclick:()=>{s.lvl=l;renderCombat();}},"Niveau "+l+" · "+SPCOST[l]+" points"))));
+    if(it.dmg)out.push(h("div",{class:"row"},it.foe?h("label",{class:"ck"},h("input",{type:"checkbox",id:"foe-"+it.id,checked:s.foe,onchange:e=>{s.foe=e.target.checked;}}),"Fiélon ou mort-vivant"):null,
+      h("label",{class:"ck"},h("input",{type:"checkbox",id:"crit-"+it.id,checked:s.crit,onchange:e=>{s.crit=e.target.checked;}}),"Coup critique")));
+    const lab="Lancer · "+cost+" points";
+    if(it.id==="sof"||it.id==="aid"){const A=it.id==="aid";out.push(h("div",{class:"row"},h("button",{class:"btn pri",disabled:!can,onclick:()=>cast(it,s.lvl)},(A?"Avec moi":"Sur moi")+" · "+cost+" points"),h("button",{class:"btn",disabled:!can,onclick:()=>cast(it,s.lvl,{ally:1})},(A?"Sans moi":"Sur un allié")+" · "+cost+" points")));}
+    else out.push(h("div",{class:"row"},h("button",{class:"btn pri",disabled:!can,onclick:()=>cast(it,s.lvl)},lab),it.free?h("button",{class:"btn",disabled:!S[it.free],onclick:()=>cast(it,"free")},S[it.free]?"Utilisation gratuite":"Gratuit déjà utilisé"):null));
+    if(it.free)out.push(mini(it.free));
+    if(!can)out.push(h("p",{class:"sub"},"Pas assez de spell points ("+S.sp+" restants)."));}
+  else if(it.cost==="cd")out.push(h("button",{class:"btn pri",disabled:S.cd<1,onclick:()=>useItem(it)},S.cd<1?"Channel Divinity épuisé":"Utiliser · 1 Channel Divinity"));
+  else if(it.cost==="stone")out.push(h("button",{class:"btn pri",disabled:S.stone<1,onclick:()=>useItem(it)},S.stone<1?"Plus d’utilisation":"Utiliser et lancer 1d12 + 2"));
+  else if(it.cost==="large")out.push(h("button",{class:"btn pri",disabled:S.large<1,onclick:()=>useItem(it)},S.large<1?"Déjà utilisé":"Utiliser · 1 par repos long"),mini("large"));
+  else if(it.cost==="loh")out.push(h("button",{class:"btn pri",disabled:S.loh<1,onclick:()=>useItem(it)},"Ouvrir la réserve · "+S.loh+" points"));
+  if(it.g!=="passive"){const pin=ui.quick.includes(it.id),full=ui.quick.length>=6;
+    out.push(h("button",{class:"tg",onclick:()=>{if(pin)ui.quick=ui.quick.filter(x=>x!==it.id);else if(!full)ui.quick.push(it.id);lsSet("ui",JSON.stringify(ui));renderAll();}},h("i",{class:"pin"+(pin?"":" off")}),pin?"Dans la barre rapide · toucher pour retirer":full?"Barre rapide pleine (6 actions)":"Ajouter à la barre rapide"));}
+  if(it.weapon){const w=WEAPONS.find(x=>x.id===it.weapon);out.push(h("button",{class:"btn pri",onclick:()=>attack(w,it.g==="reaction"?"react":null)},"Attaquer : "+sg(w.atk+(S.fx.sacred?3:0))+" puis "+w.dn+"d"+w.dd+"+"+w.dm));}
+  return out;}
+function renderCombat(){const out=[h("div",{class:"lab"},"Attaques · deux par action (Extra Attack)"),h("div",{class:"wg"},WEAPONS.map(weaponCard))];
+  GROUPS.forEach(([g,label])=>{out.push(h("div",{class:"grp"},h("i",{class:"ty "+g}),h("span",{class:"lab"},label)));
+    out.push(h("div",{class:"card its"},ITEMS.filter(i=>i.g===g).map(it=>{const open=openItem===it.id;const sub=[it.spell?"Sort niv. "+it.spell:null,it.conc?"Concentration":null,it.sub].filter(Boolean).join(" · ");
+      return h("div",{class:"it","data-open":open},h("button",{class:"ih","aria-expanded":String(open),onclick:()=>{openItem=open?null:it.id;renderCombat();}},h("span",{class:"in"},it.name,sub?h("small",null,sub):null),costChip(it),h("i",{class:"chev"})),open?h("div",{class:"ib"},itemBody(it)):null);})));});
+  $("#combat").replaceChildren(...out);}
+const SHIELD='<svg viewBox="0 0 86 98" aria-hidden="true"><path d="M43 4 80 15v30c0 24-15 41-37 50C21 86 6 69 6 45V15z" fill="var(--sunk)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M43 11 73 20v25c0 20-12 34-30 42C25 79 13 65 13 45V20z" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/></svg>';
+const TRIDENT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V4M5 4v5a7 7 0 0 0 14 0V4M3.4 6 5 3.6 6.6 6M10.4 4.4 12 2l1.6 2.4M17.4 6 19 3.6 20.6 6"/></svg>';
+function portraitSrc(){return S.portrait?"/_blob/"+S.portrait:localPortrait||"korgun.jpg";}
+function renderPortrait(){const src=portraitSrc(),p=$("#por");
+  if(src)p.replaceChildren(h("img",{src,alt:"Korgun Stoneward"}));else{const ph=h("span",{class:"ph"});ph.innerHTML=TRIDENT;ph.append("Ajouter l’illustration");p.replaceChildren(ph);}
+  $("#lbim").replaceChildren(src?h("img",{src,alt:"Korgun Stoneward"}):h("p",{class:"ph"},"Pas encore d’illustration. Choisis une image depuis ton téléphone."));
+  $("#lbpick").textContent=src?"Changer l’image":"Choisir une image";}
+function renderAll(){renderVitals();renderFx();renderBar();renderGear();renderRes();renderCombat();renderPortrait();}
+
+/* ---------- Illustration ---------- */
+async function setPortrait(file){const pick=$("#lbpick");pick.disabled=true;pick.textContent="Envoi…";
+  try{const bmp=await createImageBitmap(file);const draw=max=>{const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return c;};
+    const use=window.claude&&typeof window.claude.use==="function"?window.claude.use("assets").catch(()=>null):Promise.resolve(null);
+    const assets=await Promise.race([use,new Promise(r=>setTimeout(()=>r(null),8000))]);let done=false;
+    if(assets){try{const blob=await new Promise(r=>draw(1500).toBlob(r,"image/jpeg",.88));const a=await assets.upload(blob);if(a&&a.id){S.portrait=String(a.id);S=normalize(S);S.at=0;commit();done=!!S.portrait;}}catch(e){}}
+    if(!done){localPortrait=draw(700).toDataURL("image/jpeg",.82);lsSet("portrait",localPortrait);renderPortrait();}
+  }catch(e){$("#lbim").replaceChildren(h("p",{class:"ph"},"Cette image n’a pas pu être lue. Essaie un JPEG ou un PNG."));}
+  pick.disabled=false;renderPortrait();}
+
+/* ---------- Branchements ---------- */
+document.querySelectorAll(".sec[data-sec]").forEach(sec=>{const k=sec.dataset.sec,b=sec.querySelector(".sh button");
+  const apply=()=>{sec.toggleAttribute("data-closed",!!ui.closed[k]);b.setAttribute("aria-expanded",String(!ui.closed[k]));};apply();
+  b.addEventListener("click",()=>{ui.closed[k]=!ui.closed[k];lsSet("ui",JSON.stringify(ui));apply();});});
+$("#hp").addEventListener("click",hpSheet);
+$("#hq").addEventListener("click",e=>{const b=e.target.closest("button");if(b)quickHp(+b.dataset.d);});
+$("#ac").addEventListener("click",()=>{const a=acInfo();openSheet("Classe d’armure "+a.total,p=>p.append(h("dl",{class:"card kv"},
+  h("dt",null,a.arm?a.arm.name:"Sans armure"),h("dd",null,a.arm?a.base+(a.heavy?" · armure lourde":""):"10 + Dextérité ("+sg(mod("dex"))+")"),a.sh?[h("dt",null,a.sh.name),h("dd",null,"+"+IDEF[a.sh.id].bonus)]:null,
+  S.fx.sof?[h("dt",null,"Shield of Faith"),h("dd",null,"+2 tant que le sort dure")]:null,h("dt",null,"Total"),h("dd",null,h("b",null,a.total))),
+  h("p",{class:"sub"},a.heavy?"Armure lourde : la Dextérité ne s’ajoute pas à la CA, et les tests de Stealth se font avec un désavantage.":"La CA suit ce qui est équipé dans la section Équipement.")));});
+$("#srest").addEventListener("click",()=>restSheet(false));$("#lrest").addEventListener("click",()=>restSheet(true));
+$("#xp").addEventListener("click",()=>numSheet("Points d’expérience",S.xp,LIM.xp,v=>{S.xp=v;commit();}));
+$("#gp").addEventListener("click",()=>numSheet("Pièces d’or",S.gp,LIM.gp,v=>{S.gp=v;commit();}));
+$("#notes").addEventListener("input",e=>{S.notes=e.target.value.slice(0,20000);commit(true);});
+document.querySelectorAll("#bar .md").forEach(b=>b.addEventListener("click",()=>setMode(mode===b.dataset.m?"n":b.dataset.m)));
+$("#tray").addEventListener("click",traySheet);
+$("#rcx").addEventListener("click",()=>{rc.hidden=true;});
+$("#sbk").addEventListener("click",closeSheet);$("#scl").addEventListener("click",closeSheet);
+$("#por").addEventListener("click",()=>{$("#lb").hidden=false;});
+$("#lbx").addEventListener("click",()=>{$("#lb").hidden=true;});
+$("#lbpick").addEventListener("click",()=>$("#pfile").click());
+$("#pfile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(f)setPortrait(f);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();$("#lb").hidden=true;}});
+renderAbil();renderAll();initSync();
+})();
+</script>
+</body>
+</html>
