@@ -59,14 +59,16 @@
       "max": 14,
       "precision": "niv. 1 : 2 points · niv. 2 : 3",
       "affichage": "pastilles",
-      "icone": "carre"
+      "icone": "carre",
+      "couleur": "#1F7468"
     },
     {
       "id": "loh",
       "nom": "Lay on Hands",
       "max": 25,
       "affichage": "jauge",
-      "icone": "croix"
+      "icone": "croix",
+      "couleur": "#A32B1E"
     },
     {
       "id": "cd",
@@ -257,7 +259,8 @@
         ],
         "nomLancer": "Jet de trident",
         "bonusMagique": 1
-      }
+      },
+      "glyphe": "trident"
     },
     {
       "id": "longsword",
@@ -318,7 +321,8 @@
           18
         ],
         "nomLancer": "Jet de trident Magma"
-      }
+      },
+      "glyphe": "trident"
     },
     {
       "id": "potambre",
@@ -364,7 +368,8 @@
         "n": 1
       },
       "effet": "sacred",
-      "texte": "Pendant 10 minutes, ajoute ton modificateur de CHA (+3) aux jets d’attaque avec cette arme. Les dégâts peuvent être normaux ou radiants. L’arme émet une lumière vive (6 m) et faible (12 m)."
+      "texte": "Pendant 10 minutes, ajoute ton modificateur de CHA (+3) aux jets d’attaque avec cette arme. Les dégâts peuvent être normaux ou radiants. L’arme émet une lumière vive (6 m) et faible (12 m).",
+      "glyphe": "trident"
     },
     {
       "id": "bless",
@@ -376,7 +381,8 @@
         "concentration": true
       },
       "effet": "bless",
-      "texte": "Jusqu’à 3 créatures à 9 m ajoutent 1d4 à leurs jets d’attaque et de sauvegarde pendant 1 minute. Niveau supérieur : +1 créature par niveau."
+      "texte": "Jusqu’à 3 créatures à 9 m ajoutent 1d4 à leurs jets d’attaque et de sauvegarde pendant 1 minute. Niveau supérieur : +1 créature par niveau.",
+      "glyphe": "etincelles"
     },
     {
       "id": "pfeg",
@@ -398,7 +404,8 @@
       },
       "effet": "aid",
       "effetSurAllie": null,
-      "texte": "Jusqu’à 3 créatures à 9 m gagnent +5 PV maximum et +5 PV actuels pendant 8 heures. Sort de serment, toujours préparé."
+      "texte": "Jusqu’à 3 créatures à 9 m gagnent +5 PV maximum et +5 PV actuels pendant 8 heures. Sort de serment, toujours préparé.",
+      "glyphe": "coeur"
     },
     {
       "id": "zone",
@@ -465,10 +472,11 @@
             "n": 1,
             "d": 8
           },
-          "label": "fiélon / mort-vivant"
+          "label": "fiélon ou mort-vivant"
         }
       },
-      "texte": "Sur un coup au but : 2d8 dégâts radiants en plus, +1d8 contre un fiélon ou un mort-vivant. Niveau supérieur : +1d8 par niveau. Une utilisation gratuite par repos long."
+      "texte": "Sur un coup au but : 2d8 dégâts radiants en plus, +1d8 contre un fiélon ou un mort-vivant. Niveau supérieur : +1d8 par niveau. Une utilisation gratuite par repos long.",
+      "glyphe": "epee"
     },
     {
       "id": "tsmite",
@@ -486,7 +494,8 @@
         "type": "tonnerre",
         "rappel": "Thunderous Smite : sauvegarde de Force DD 14, sinon repoussée de 3 m et à terre."
       },
-      "texte": "Sur un coup au but : 2d6 dégâts de tonnerre en plus. La cible réussit une sauvegarde de Force (DD 14) ou est repoussée de 3 m et tombe à terre. Niveau supérieur : +1d6 par niveau."
+      "texte": "Sur un coup au but : 2d6 dégâts de tonnerre en plus. La cible réussit une sauvegarde de Force (DD 14) ou est repoussée de 3 m et tombe à terre. Niveau supérieur : +1d6 par niveau.",
+      "glyphe": "eclair"
     },
     {
       "id": "sense",
@@ -497,7 +506,8 @@
         "n": 1
       },
       "effet": "sense",
-      "texte": "Pendant 10 minutes, tu perçois l’emplacement des célestes, fiélons et morts-vivants dans un rayon de 18 m, ainsi que les lieux et objets consacrés ou profanés."
+      "texte": "Pendant 10 minutes, tu perçois l’emplacement des célestes, fiélons et morts-vivants dans un rayon de 18 m, ainsi que les lieux et objets consacrés ou profanés.",
+      "glyphe": "oeil"
     },
     {
       "id": "favor",
@@ -507,7 +517,8 @@
         "niveau": 1
       },
       "effet": "favor",
-      "texte": "Pendant 1 minute, tes attaques avec une arme infligent 1d4 dégâts radiants en plus."
+      "texte": "Pendant 1 minute, tes attaques avec une arme infligent 1d4 dégâts radiants en plus.",
+      "glyphe": "soleil"
     },
     {
       "id": "sof",
@@ -519,7 +530,8 @@
       },
       "effet": "sof",
       "effetSurAllie": "sofa",
-      "texte": "Pendant 10 minutes, une créature à 18 m gagne +2 à la CA."
+      "texte": "Pendant 10 minutes, une créature à 18 m gagne +2 à la CA.",
+      "glyphe": "bouclier"
     },
     {
       "id": "large",
@@ -530,7 +542,8 @@
         "n": 1
       },
       "effet": "large",
-      "texte": "Tu deviens de taille Grande pendant 10 minutes : avantage aux tests de Force et +3 m de vitesse. Une fois par repos long."
+      "texte": "Tu deviens de taille Grande pendant 10 minutes : avantage aux tests de Force et +3 m de vitesse. Une fois par repos long.",
+      "glyphe": "fleche"
     },
     {
       "id": "stone",

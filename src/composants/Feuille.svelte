@@ -3,6 +3,14 @@
 
   /* Le panneau qui monte du bas : saisies, détails au toucher. */
   const f = $derived(fiche.feuille);
+
+  /* À la fermeture, le contenu relit ses propriétés une dernière fois :
+     on lui garde celles de la feuille qui se ferme. */
+  let gardees: Record<string, unknown> = {};
+  const proprietes = $derived.by(() => {
+    if (fiche.feuille) gardees = fiche.feuille.props ?? {};
+    return gardees;
+  });
 </script>
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && fermerFeuille()} />
@@ -14,7 +22,7 @@
     <div class="panneau" role="dialog" aria-modal="true" aria-labelledby="feuille-titre">
       <button class="fermer" aria-label="Fermer" onclick={fermerFeuille}>×</button>
       <h3 id="feuille-titre">{f.titre}</h3>
-      <div class="corps"><Contenu {...f.props} /></div>
+      <div class="corps"><Contenu {...proprietes} /></div>
     </div>
   </div>
 {/if}

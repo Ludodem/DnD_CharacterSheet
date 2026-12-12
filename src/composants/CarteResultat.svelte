@@ -1,5 +1,6 @@
 <script lang="ts">
   import { fiche } from '../lib/fiche.svelte';
+  import Etoile from './Etoile.svelte';
   import type { Segment } from '../lib/resultat';
 
   /* La carte de résultat, reliée de cuir, au-dessus de la barre du bas. */
@@ -13,6 +14,18 @@
       bouton.style.fontSize = `${taille}px`;
     }
   }
+
+  /** Deux boutons par rangée ; un bouton qui resterait seul prend toute la largeur. */
+  const boutons = $derived.by(() => {
+    const actions = r?.actions ?? [];
+    let colonne = 0;
+    return actions.map((a, i) => {
+      const suivant = actions[i + 1];
+      const large = !!a.large || (colonne === 0 && (!suivant || !!suivant.large));
+      colonne = large ? 0 : 1 - colonne;
+      return { a, large };
+    });
+  });
 
   const prefixe = (s: Segment, i: number): string => (s.t === 'part' ? (s.v < 0 ? ' − ' : ' + ') : s.t === 'de' && i ? ' + ' : '');
 </script>
@@ -35,7 +48,7 @@
               {/if}
               <div class="detail">
                 {#each l.detail ?? [] as s, i}{prefixe(s, i)}{#if s.t === 'txt'}{s.s}{:else if s.t === 'part'}<span class="part"><b>{Math.abs(s.v)}</b> {s.label}</span>{:else}<span class="de"
-                      >{s.label} <b>{s.v}</b>{#if s.ecarte != null}<s> {s.ecarte}</s>{/if}{#if s.note}<em> {s.note}</em>{/if}</span
+                      >{s.label} <b>{s.v}</b>{#if s.ecarte != null}<s>{' '}{s.ecarte}</s>{/if}{#if s.note}<em>{' '}{s.note}</em>{/if}</span
                     >{/if}{/each}
               </div>
             </div>
@@ -45,8 +58,10 @@
       </div>
       {#if r.actions.length}
         <div class="actions">
-          {#each r.actions as a}
-            <button class="action" class:principal={a.principal} class:large={a.large} disabled={a.inactif} onclick={a.fn} use:ajuster>{a.label}</button>
+          {#each boutons as { a, large }}
+            <button class="action" class:principal={a.principal} class:large disabled={a.inactif} onclick={a.fn} use:ajuster
+              >{a.label}{#if a.etoile}<Etoile allumee taille={15} />{:else if a.cout}<span>{a.cout.n}</span>{#if a.cout.icone}<img src={a.cout.icone} alt="" />{/if}{/if}</button
+            >
           {/each}
         </div>
       {/if}
@@ -241,6 +256,10 @@
     border-image: url(../kit/plaque.webp) 18 fill / 8px stretch;
     filter: drop-shadow(0 2px 1px var(--ombre));
   }
+  .action img {
+    width: 17px;
+    height: 17px;
+  }
   .action:active {
     transform: translateY(2px);
     filter: none;
@@ -248,8 +267,7 @@
   .action:disabled {
     opacity: 0.45;
   }
-  .action.large,
-  .action:last-child:nth-child(odd) {
+  .action.large {
     grid-column: 1 / -1;
   }
   .action.principal {

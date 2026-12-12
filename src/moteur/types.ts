@@ -65,6 +65,8 @@ export interface RessourceDef {
   /** Présentation dans l'encart Ressources. */
   affichage?: 'pastilles' | 'jauge';
   icone?: string;
+  /** Couleur du compteur. */
+  couleur?: string;
 }
 
 /** Ce qu'un effet actif change. */
@@ -138,6 +140,8 @@ export interface ObjetDef {
   equipe: boolean;
   lie: boolean;
   desc: string;
+  /** Pictogramme du médaillon quand l'objet est lié. */
+  glyphe?: string;
   arme?: ArmeDef;
   armure?: ArmureDef;
   bouclier?: BouclierDef;
@@ -166,6 +170,8 @@ export interface ActionDef {
   nom: string;
   precision?: string;
   texte: string;
+  /** Pictogramme du médaillon de la barre rapide. */
+  glyphe?: string;
   /** Sort : payé en points de sort selon son niveau. */
   sort?: { niveau: number; surclassable?: boolean; concentration?: boolean };
   /** Ressource dépensée (hors sorts). */

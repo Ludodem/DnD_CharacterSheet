@@ -116,8 +116,9 @@ export function attaqueDeLAction(p: Personnage, e: Etat, a: ActionDef): Attaque 
 }
 
 /** Ce qu'affiche la carte : bonus d'attaque et dégâts, effets actifs compris. */
-export function resumeAttaque(p: Personnage, e: Etat, att: Attaque): { bonus: number; desAttaque: DeBonus[]; bonusDegats: number; desDegats: DeBonus[] } {
+export function resumeAttaque(p: Personnage, e: Etat, att: Attaque): { base: number; bonus: number; desAttaque: DeBonus[]; bonusDegats: number; desDegats: DeBonus[] } {
   return {
+    base: total(att.attaque),
     bonus: total(att.attaque) + total(bonusEffets(p, e, 'attaque')),
     desAttaque: desEffets(p, e, 'attaque'),
     bonusDegats: total(att.degats),

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Bouton from '../composants/Bouton.svelte';
+  import Frise from '../composants/Frise.svelte';
   import FeuilleNombre from '../feuilles/FeuilleNombre.svelte';
   import { changerPortrait, fiche, maj, ouvrirFeuille, p, prenom } from '../lib/fiche.svelte';
   import { borner, milliers } from '../lib/format';
@@ -57,7 +58,7 @@
     </button>
   </div>
 </header>
-<div class="frise"></div>
+<Frise />
 
 {#if agrandi}
   <div class="plein-ecran" role="dialog" aria-modal="true" aria-label="Illustration de {prenom}">
@@ -155,14 +156,6 @@
     height: 100%;
     background: var(--or);
   }
-  .frise {
-    width: min(92%, 430px);
-    aspect-ratio: 1200 / 204;
-    margin: 8px auto 0;
-    background: url(../kit/frise.webp) center / contain no-repeat;
-    filter: drop-shadow(0 2px 2px rgba(45, 25, 6, 0.4));
-  }
-
   .plein-ecran {
     position: fixed;
     inset: 0;

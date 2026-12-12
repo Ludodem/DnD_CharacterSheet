@@ -22,6 +22,10 @@ export interface ActionCarte {
   principal?: boolean;
   large?: boolean;
   inactif?: boolean;
+  /** Étoile d'utilisation gratuite après le libellé. */
+  etoile?: boolean;
+  /** Coût affiché après le libellé : nombre et symbole de la ressource. */
+  cout?: { n: number; icone: string | null };
 }
 
 export interface Resultat {

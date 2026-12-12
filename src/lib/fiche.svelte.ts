@@ -53,7 +53,24 @@ export interface FeuilleOuverte {
   props?: Record<string, unknown>;
 }
 
+interface Preferences {
+  /** Sections repliées. */
+  fermees: Record<string, boolean>;
+  /** Caractéristique dont le panneau est ouvert. */
+  carac: string | null;
+}
+
+function lirePreferences(): Preferences {
+  try {
+    const d = JSON.parse(lire('ui') ?? 'null') ?? {};
+    return { fermees: typeof d.fermees === 'object' && d.fermees ? d.fermees : {}, carac: typeof d.carac === 'string' ? d.carac : null };
+  } catch {
+    return { fermees: {}, carac: null };
+  }
+}
+
 export const fiche = $state({
+  ui: lirePreferences(),
   e: lireEtat(),
   /** Bascule Dés./Ava. de la barre du bas, remise à zéro après chaque d20. */
   mode: 'n' as Mode,
@@ -69,6 +86,13 @@ export const fiche = $state({
 export function maj(e: Etat): void {
   fiche.e = { ...e, modifieLe: Date.now() };
   ecrire('etat', JSON.stringify(fiche.e));
+}
+
+export const enregistrerPreferences = (): void => void ecrire('ui', JSON.stringify(fiche.ui));
+
+/** Un résultat sans jet : une phrase. */
+export function annoncer(titre: string, texte: string, drapeau?: string): void {
+  afficher({ titre, lignes: [{ drapeau, detail: [{ t: 'txt', s: texte }] }], notes: [], actions: [] }, false);
 }
 
 export function changerPortrait(dataUrl: string): void {

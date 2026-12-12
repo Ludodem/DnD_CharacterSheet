@@ -2,17 +2,33 @@
   import BarreBas from './composants/BarreBas.svelte';
   import CarteResultat from './composants/CarteResultat.svelte';
   import Feuille from './composants/Feuille.svelte';
+  import Section from './composants/Section.svelte';
+  import EffetsActifs from './composants/EffetsActifs.svelte';
+  import Frise from './composants/Frise.svelte';
+  import Combat from './sections/Combat.svelte';
+  import Equipement from './sections/Equipement.svelte';
+  import Personnage from './sections/Personnage.svelte';
+  import Caracteristiques from './sections/Caracteristiques.svelte';
   import EnTete from './sections/EnTete.svelte';
+  import Ressources from './sections/Ressources.svelte';
   import Tuiles from './sections/Tuiles.svelte';
   import Vitaux from './sections/Vitaux.svelte';
 </script>
 
 <main>
+  <EffetsActifs />
   <EnTete />
   <section>
     <Vitaux />
     <Tuiles />
   </section>
+  <Section titre="Caractéristiques et jets" cle="carac"><Caracteristiques /></Section>
+  <Section titre="Ressources" cle="ressources"><Ressources /></Section>
+  <Section titre="Combat" cle="combat"><Combat /></Section>
+  <Section titre="Équipement" cle="equipement"><Equipement /></Section>
+  <Section titre="Personnage" cle="personnage"><Personnage /></Section>
+  <div class="fin"><Frise /></div>
+  <footer>Enregistré sur cet appareil.</footer>
 </main>
 <CarteResultat />
 <BarreBas />
@@ -29,10 +45,20 @@
     box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
     min-height: 100vh;
   }
+  .fin {
+    margin-top: 26px;
+  }
+  footer {
+    padding: 22px 16px 0;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+    color: var(--sourd);
+  }
   section {
     display: grid;
     gap: 18px;
     margin-top: 30px;
-    padding: 0 16px;
+    padding: 0 16px 18px;
   }
 </style>

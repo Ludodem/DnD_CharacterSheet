@@ -1,15 +1,64 @@
 <script lang="ts">
-  import { fiche } from '../lib/fiche.svelte';
+  import { actionRapide, disponible, iconeSorts } from '../lib/combat';
+  import { fiche, p } from '../lib/fiche.svelte';
+  import { GLYPHES } from '../lib/glyphes';
+  import { ICONES } from '../lib/icones';
+  import { coutSort, effetEnCours, gratuitDisponible, reste } from '../moteur/actions';
   import type { Mode } from '../moteur/d20';
+  import type { ActionDef } from '../moteur/types';
+  import Etoile from './Etoile.svelte';
 
   /* Barre du bas, une seule ligne : Dés. à gauche, Ava. à droite, les actions rapides entre les deux. */
   const basculer = (m: Mode) => (fiche.mode = fiche.mode === m ? 'n' : m);
+  const e = $derived(fiche.e);
+  const rapides = $derived(e.barreRapide.map((id) => p.actions.find((a) => a.id === id)).filter((a): a is ActionDef => !!a));
+  const icone = (a: ActionDef) => {
+    const r = a.cout && p.ressources.find((x) => x.id === a.cout!.ressource);
+    return r && r.icone ? ICONES[r.icone] : null;
+  };
+  const initiales = (a: ActionDef) =>
+    a.nom
+      .split(' ')
+      .filter((m) => /^[A-Z]/.test(m))
+      .slice(0, 2)
+      .map((m) => m[0])
+      .join('');
 </script>
 
 <nav class="barre" aria-label="Actions rapides">
   <div class="ligne">
     <button class="mode des" aria-pressed={fiche.mode === 'd'} aria-label="Désavantage au prochain d20" onclick={() => basculer('d')}>Dés.</button>
-    <div class="rapides"></div>
+    <div class="rapides">
+      {#each rapides as a (a.id)}
+        {@const actif = effetEnCours(e, a)}
+        <button
+          class="medaillon"
+          class:actif
+          class:indisponible={!actif && !disponible(a)}
+          style:--c={actif ? p.effets[actif].couleur : null}
+          aria-label="{a.nom}{actif ? ' (actif)' : ''}"
+          title={a.nom}
+          onclick={() => actionRapide(a.id)}
+        >
+          {#if a.glyphe && GLYPHES[a.glyphe]}
+            <svg viewBox="0 0 24 24" aria-hidden="true">{@html GLYPHES[a.glyphe]}</svg>
+          {:else if icone(a)}
+            <img class="symbole" src={icone(a)} alt="" />
+          {:else}
+            <b>{initiales(a)}</b>
+          {/if}
+          {#if !actif}
+            {#if a.soinReserve && a.cout}
+              <span class="pastille">{reste(e, a.cout.ressource)}</span>
+            {:else if a.sort}
+              <span class="pastille">{#if gratuitDisponible(e, a)}<Etoile allumee taille={12} />{:else}{coutSort(p, a.sort.niveau)}{/if}</span>
+            {:else if a.glyphe && icone(a)}
+              <span class="pastille"><img src={icone(a)} alt="" /></span>
+            {/if}
+          {/if}
+        </button>
+      {/each}
+    </div>
     <button class="mode ava" aria-pressed={fiche.mode === 'a'} aria-label="Avantage au prochain d20" onclick={() => basculer('a')}>Ava.</button>
   </div>
 </nav>
@@ -33,10 +82,94 @@
     align-items: center;
     gap: 6px;
   }
+  /* Les actions rapides : la rangée défile au-delà de l'écran. */
   .rapides {
     flex: 1;
     min-width: 0;
     min-height: 61px;
+    display: flex;
+    gap: 9px;
+    padding: 7px 5px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .rapides::-webkit-scrollbar {
+    display: none;
+  }
+  .rapides::before,
+  .rapides::after {
+    content: '';
+    flex: 1;
+  }
+  .medaillon {
+    position: relative;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    color: #ebd083;
+    background: radial-gradient(circle at 35% 28%, #5e4027, #1b100a 74%);
+    border: 2px solid #a8822a;
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0 0 2px #1a0f08,
+      0 2px 3px rgba(0, 0, 0, 0.55);
+  }
+  .medaillon:active {
+    transform: translateY(2px);
+  }
+  .medaillon svg {
+    display: block;
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .medaillon svg :global(.p) {
+    fill: currentColor;
+    stroke: none;
+  }
+  .symbole {
+    width: 29px;
+    height: 29px;
+  }
+  .medaillon b {
+    font: 600 20px/1 var(--gothique);
+  }
+  /* Actif = médaillon illuminé, de la couleur de l'effet. */
+  .medaillon.actif {
+    color: #fff8e2;
+    background: radial-gradient(circle at 35% 28%, #7a5632, #2a190e 74%);
+    border-color: var(--c);
+    box-shadow:
+      inset 0 0 0 2px #1a0f08,
+      0 0 11px 4px var(--c);
+  }
+  .medaillon.indisponible {
+    opacity: 0.42;
+  }
+  .pastille {
+    position: absolute;
+    right: -6px;
+    bottom: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    font: 700 12.5px/1 var(--texte);
+    color: #ebd083;
+    background: #160d07;
+    border: 1px solid #a8822a;
+    border-radius: 10px;
+  }
+  .pastille img {
+    width: 13px;
+    height: 13px;
   }
   .mode {
     flex: none;
