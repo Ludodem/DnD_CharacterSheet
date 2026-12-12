@@ -1,0 +1,619 @@
+{
+  "id": "korgun",
+  "identite": {
+    "nom": "Korgun Stoneward",
+    "surnom": "Chevalier triple-pointe",
+    "classe": "Paladin",
+    "sousClasse": "Oath of Devotion",
+    "niveau": 5,
+    "espece": "Goliath (stone)",
+    "historique": "Flaming Fist",
+    "alignement": "Lawful Good",
+    "taille": "M · 2,35 m",
+    "langues": [
+      "Common",
+      "Elfe",
+      "Giant"
+    ],
+    "serment": "Par l’acier et la foi, les trois pointes de la justice protègeront les innocents.",
+    "histoire": "Héros de Hulst et Aurantis"
+  },
+  "caracteristiques": {
+    "str": 18,
+    "dex": 10,
+    "con": 14,
+    "int": 8,
+    "wis": 8,
+    "cha": 16
+  },
+  "sauvegardesMaitrisees": [
+    "wis",
+    "cha"
+  ],
+  "competencesMaitrisees": [
+    "athletics",
+    "perception",
+    "intimidation",
+    "persuasion"
+  ],
+  "pvMax": 62,
+  "deDeVie": 10,
+  "vitesseFt": 35,
+  "attaquesParAction": 2,
+  "styles": [
+    "dueling"
+  ],
+  "magie": {
+    "caracteristique": "cha",
+    "ressource": "sp",
+    "coutParNiveau": {
+      "1": 2,
+      "2": 3
+    },
+    "niveauMax": 2
+  },
+  "ressources": [
+    {
+      "id": "sp",
+      "nom": "Spell points",
+      "max": 14,
+      "precision": "niv. 1 : 2 points · niv. 2 : 3",
+      "affichage": "pastilles",
+      "icone": "carre",
+      "couleur": "#1F7468"
+    },
+    {
+      "id": "loh",
+      "nom": "Lay on Hands",
+      "max": 25,
+      "affichage": "jauge",
+      "icone": "croix",
+      "couleur": "#A32B1E"
+    },
+    {
+      "id": "cd",
+      "nom": "Channel Divinity",
+      "max": 2,
+      "precision": "+1 au repos court",
+      "reposCourt": 1,
+      "affichage": "pastilles",
+      "icone": "diamant"
+    },
+    {
+      "id": "stone",
+      "nom": "Stone Giant",
+      "max": 3,
+      "affichage": "pastilles",
+      "icone": "pierre"
+    },
+    {
+      "id": "smite",
+      "nom": "Divine Smite gratuit",
+      "max": 1,
+      "gratuite": true
+    },
+    {
+      "id": "steed",
+      "nom": "Find Steed gratuit",
+      "max": 1,
+      "gratuite": true
+    },
+    {
+      "id": "large",
+      "nom": "Large Form",
+      "max": 1,
+      "gratuite": true
+    }
+  ],
+  "effets": {
+    "sacred": {
+      "nom": "Sacred Weapon",
+      "note": "+3 aux attaques · 10 min",
+      "couleur": "#E3A400",
+      "mods": [
+        {
+          "cible": "attaque",
+          "valeur": "cha"
+        }
+      ]
+    },
+    "bless": {
+      "nom": "Bless",
+      "note": "+1d4 attaques et sauvegardes",
+      "couleur": "#2F7BE0",
+      "concentration": true,
+      "mods": [
+        {
+          "cible": "attaque",
+          "de": 4
+        },
+        {
+          "cible": "sauvegarde",
+          "de": 4
+        }
+      ]
+    },
+    "favor": {
+      "nom": "Divine Favor",
+      "note": "+1d4 radiant aux dégâts · 1 min",
+      "couleur": "#E8641A",
+      "mods": [
+        {
+          "cible": "degats",
+          "de": 4
+        }
+      ]
+    },
+    "sof": {
+      "nom": "Shield of Faith",
+      "note": "+2 CA sur moi",
+      "couleur": "#5B93D6",
+      "concentration": true,
+      "exclut": [
+        "sofa"
+      ],
+      "mods": [
+        {
+          "cible": "ca",
+          "valeur": 2
+        }
+      ]
+    },
+    "sofa": {
+      "nom": "Shield of Faith",
+      "note": "+2 CA sur un allié",
+      "couleur": "#5B93D6",
+      "concentration": true,
+      "exclut": [
+        "sof"
+      ]
+    },
+    "pfeg": {
+      "nom": "Protection from Evil and Good",
+      "note": "10 min",
+      "couleur": "#8A4FD0",
+      "concentration": true
+    },
+    "sense": {
+      "nom": "Divine Sense",
+      "note": "18 m · 10 min",
+      "couleur": "#17A99A"
+    },
+    "large": {
+      "nom": "Large Form",
+      "note": "+3 m de vitesse, avantage aux tests de Force · 10 min",
+      "couleur": "#8A6032",
+      "mods": [
+        {
+          "cible": "vitesseFt",
+          "valeur": 10
+        },
+        {
+          "cible": "avantage",
+          "sur": [
+            "test:str",
+            "competence:athletics"
+          ]
+        }
+      ]
+    },
+    "aid": {
+      "nom": "Aid",
+      "note": "+5 PV maximum · 8 h",
+      "couleur": "#4E9E2E",
+      "persisteReposCourt": true,
+      "mods": [
+        {
+          "cible": "pvMax",
+          "valeur": 5
+        }
+      ]
+    }
+  },
+  "objets": [
+    {
+      "id": "chainmail",
+      "nom": "Chain Mail",
+      "type": "armure",
+      "equipe": true,
+      "lie": false,
+      "desc": "Armure lourde. CA 16, la Dextérité ne s’y ajoute pas. Désavantage aux tests de Stealth. Force 13 requise.",
+      "armure": {
+        "ca": 16,
+        "categorie": "lourde",
+        "desavantageDiscretion": true
+      }
+    },
+    {
+      "id": "shield",
+      "nom": "Bouclier",
+      "type": "bouclier",
+      "equipe": true,
+      "lie": false,
+      "desc": "+2 à la CA. Occupe une main.",
+      "bouclier": {
+        "bonus": 2
+      }
+    },
+    {
+      "id": "trident1",
+      "nom": "Trident +1",
+      "type": "arme",
+      "equipe": true,
+      "lie": true,
+      "desc": "Arme de mêlée. 1d8 perforant (1d10 à deux mains), lancer 6 / 18 m, botte Topple. +1 aux jets d’attaque et de dégâts.",
+      "arme": {
+        "de": {
+          "n": 1,
+          "d": 8
+        },
+        "deDeuxMains": {
+          "n": 1,
+          "d": 10
+        },
+        "typeDegats": "perforant",
+        "botte": "Topple",
+        "lancer": [
+          6,
+          18
+        ],
+        "nomLancer": "Jet de trident",
+        "bonusMagique": 1
+      },
+      "glyphe": "trident"
+    },
+    {
+      "id": "longsword",
+      "nom": "Longsword",
+      "type": "arme",
+      "equipe": true,
+      "lie": false,
+      "desc": "Arme de mêlée. 1d8 tranchant (1d10 à deux mains), botte Sap.",
+      "arme": {
+        "de": {
+          "n": 1,
+          "d": 8
+        },
+        "deDeuxMains": {
+          "n": 1,
+          "d": 10
+        },
+        "typeDegats": "tranchant",
+        "botte": "Sap"
+      }
+    },
+    {
+      "id": "pelerine",
+      "nom": "Pèlerine d’ambre supérieure",
+      "type": "porte",
+      "equipe": true,
+      "lie": false,
+      "desc": "Cape très imperméable. Effet mineur."
+    },
+    {
+      "id": "pendentif",
+      "nom": "Pendentif hommage",
+      "type": "porte",
+      "equipe": true,
+      "lie": false,
+      "desc": ""
+    },
+    {
+      "id": "magma",
+      "nom": "Trident Magma",
+      "type": "arme",
+      "equipe": false,
+      "lie": false,
+      "desc": "Effet mineur, plus utilisé.",
+      "arme": {
+        "de": {
+          "n": 1,
+          "d": 8
+        },
+        "deDeuxMains": {
+          "n": 1,
+          "d": 10
+        },
+        "typeDegats": "perforant",
+        "botte": "Topple",
+        "lancer": [
+          6,
+          18
+        ],
+        "nomLancer": "Jet de trident Magma"
+      },
+      "glyphe": "trident"
+    },
+    {
+      "id": "potambre",
+      "nom": "Pot d’ambre « Grande Réserve »",
+      "type": "divers",
+      "equipe": false,
+      "lie": false,
+      "desc": ""
+    }
+  ],
+  "attaquesSpeciales": [
+    {
+      "id": "manche",
+      "nom": "Manche",
+      "precision": "Pole Strike · action bonus",
+      "objet": "trident1",
+      "de": {
+        "n": 1,
+        "d": 4
+      },
+      "bonusMagique": false,
+      "economie": "bonus"
+    }
+  ],
+  "bottes": {
+    "Topple": {
+      "regle": "Botte d’arme. Quand tu touches, la cible fait une sauvegarde de Constitution DD 15 (8 + STR + maîtrise) ou tombe à terre.",
+      "rappel": "Si tu touches : Topple, sauvegarde de CON DD 15 ou à terre."
+    },
+    "Sap": {
+      "regle": "Botte d’arme. Quand tu touches, la cible a un désavantage à son prochain jet d’attaque avant le début de ton prochain tour.",
+      "rappel": "Si tu touches : Sap, désavantage à sa prochaine attaque."
+    }
+  },
+  "actions": [
+    {
+      "id": "sacred",
+      "groupe": "action",
+      "nom": "Sacred Weapon",
+      "precision": "Pendant l’action Attaque",
+      "cout": {
+        "ressource": "cd",
+        "n": 1
+      },
+      "effet": "sacred",
+      "texte": "Pendant 10 minutes, ajoute ton modificateur de CHA (+3) aux jets d’attaque avec cette arme. Les dégâts peuvent être normaux ou radiants. L’arme émet une lumière vive (6 m) et faible (12 m).",
+      "glyphe": "trident"
+    },
+    {
+      "id": "bless",
+      "groupe": "action",
+      "nom": "Bless",
+      "sort": {
+        "niveau": 1,
+        "surclassable": true,
+        "concentration": true
+      },
+      "effet": "bless",
+      "texte": "Jusqu’à 3 créatures à 9 m ajoutent 1d4 à leurs jets d’attaque et de sauvegarde pendant 1 minute. Niveau supérieur : +1 créature par niveau.",
+      "glyphe": "etincelles"
+    },
+    {
+      "id": "pfeg",
+      "groupe": "action",
+      "nom": "Protection from Evil and Good",
+      "sort": {
+        "niveau": 1,
+        "concentration": true
+      },
+      "effet": "pfeg",
+      "texte": "Une créature consentante touchée est protégée 10 minutes contre aberrations, célestes, élémentaires, fées, fiélons et morts-vivants : ils ont un désavantage pour l’attaquer et ne peuvent ni la charmer, ni l’effrayer, ni la posséder."
+    },
+    {
+      "id": "aid",
+      "groupe": "action",
+      "nom": "Aid",
+      "sort": {
+        "niveau": 2
+      },
+      "effet": "aid",
+      "effetSurAllie": null,
+      "texte": "Jusqu’à 3 créatures à 9 m gagnent +5 PV maximum et +5 PV actuels pendant 8 heures. Sort de serment, toujours préparé.",
+      "glyphe": "coeur"
+    },
+    {
+      "id": "zone",
+      "groupe": "action",
+      "nom": "Zone of Truth",
+      "sort": {
+        "niveau": 2
+      },
+      "texte": "Sphère de 4,5 m de rayon à 18 m, pendant 10 minutes : une créature qui rate sa sauvegarde de Charisme (DD 14) ne peut pas mentir délibérément. Sort de serment, toujours préparé."
+    },
+    {
+      "id": "steed",
+      "groupe": "action",
+      "nom": "Find Steed",
+      "sort": {
+        "niveau": 2
+      },
+      "gratuit": "steed",
+      "texte": "Invoque à 9 m une monture venue d’un autre plan, fidèle et intelligente. Une utilisation gratuite par repos long (Faithful Steed)."
+    },
+    {
+      "id": "pole",
+      "groupe": "bonus",
+      "nom": "Pole Strike",
+      "precision": "Après l’action Attaque",
+      "attaque": "manche",
+      "texte": "Attaque de corps à corps avec le manche de l’arme. Jet d’attaque normal, mais le dé de dégâts est 1d4."
+    },
+    {
+      "id": "loh",
+      "groupe": "bonus",
+      "nom": "Lay on Hands",
+      "precision": "Au toucher",
+      "cout": {
+        "ressource": "loh",
+        "n": 1
+      },
+      "soinReserve": true,
+      "autresUsages": [
+        {
+          "nom": "Neutraliser un poison",
+          "n": 5
+        }
+      ],
+      "texte": "Rends des PV à une créature (toi compris) en puisant dans la réserve, ou dépense 5 points pour neutraliser un poison."
+    },
+    {
+      "id": "dsmite",
+      "groupe": "bonus",
+      "nom": "Divine Smite",
+      "sort": {
+        "niveau": 1,
+        "surclassable": true
+      },
+      "gratuit": "smite",
+      "smite": {
+        "des": {
+          "n": 2,
+          "d": 8
+        },
+        "type": "radiant",
+        "contre": {
+          "des": {
+            "n": 1,
+            "d": 8
+          },
+          "label": "fiélon ou mort-vivant"
+        }
+      },
+      "texte": "Sur un coup au but : 2d8 dégâts radiants en plus, +1d8 contre un fiélon ou un mort-vivant. Niveau supérieur : +1d8 par niveau. Une utilisation gratuite par repos long.",
+      "glyphe": "epee"
+    },
+    {
+      "id": "tsmite",
+      "groupe": "bonus",
+      "nom": "Thunderous Smite",
+      "sort": {
+        "niveau": 1,
+        "surclassable": true
+      },
+      "smite": {
+        "des": {
+          "n": 2,
+          "d": 6
+        },
+        "type": "tonnerre",
+        "rappel": "Thunderous Smite : sauvegarde de Force DD 14, sinon repoussée de 3 m et à terre."
+      },
+      "texte": "Sur un coup au but : 2d6 dégâts de tonnerre en plus. La cible réussit une sauvegarde de Force (DD 14) ou est repoussée de 3 m et tombe à terre. Niveau supérieur : +1d6 par niveau.",
+      "glyphe": "eclair"
+    },
+    {
+      "id": "sense",
+      "groupe": "bonus",
+      "nom": "Divine Sense",
+      "cout": {
+        "ressource": "cd",
+        "n": 1
+      },
+      "effet": "sense",
+      "texte": "Pendant 10 minutes, tu perçois l’emplacement des célestes, fiélons et morts-vivants dans un rayon de 18 m, ainsi que les lieux et objets consacrés ou profanés.",
+      "glyphe": "oeil"
+    },
+    {
+      "id": "favor",
+      "groupe": "bonus",
+      "nom": "Divine Favor",
+      "sort": {
+        "niveau": 1
+      },
+      "effet": "favor",
+      "texte": "Pendant 1 minute, tes attaques avec une arme infligent 1d4 dégâts radiants en plus.",
+      "glyphe": "soleil"
+    },
+    {
+      "id": "sof",
+      "groupe": "bonus",
+      "nom": "Shield of Faith",
+      "sort": {
+        "niveau": 1,
+        "concentration": true
+      },
+      "effet": "sof",
+      "effetSurAllie": "sofa",
+      "texte": "Pendant 10 minutes, une créature à 18 m gagne +2 à la CA.",
+      "glyphe": "bouclier"
+    },
+    {
+      "id": "large",
+      "groupe": "bonus",
+      "nom": "Large Form",
+      "cout": {
+        "ressource": "large",
+        "n": 1
+      },
+      "effet": "large",
+      "texte": "Tu deviens de taille Grande pendant 10 minutes : avantage aux tests de Force et +3 m de vitesse. Une fois par repos long.",
+      "glyphe": "fleche"
+    },
+    {
+      "id": "stone",
+      "groupe": "reaction",
+      "nom": "Stone’s Endurance",
+      "precision": "Quand tu subis des dégâts",
+      "cout": {
+        "ressource": "stone",
+        "n": 1
+      },
+      "reduction": {
+        "des": {
+          "n": 1,
+          "d": 12
+        },
+        "carac": "con"
+      },
+      "texte": "Réduis les dégâts subis de 1d12 + ton modificateur de CON (+2)."
+    },
+    {
+      "id": "reactive",
+      "groupe": "reaction",
+      "nom": "Reactive Strike",
+      "attaque": "trident1",
+      "texte": "Une attaque de corps à corps contre une créature qui entre dans l’allonge de ton arme."
+    },
+    {
+      "id": "extra",
+      "groupe": "passive",
+      "nom": "Extra Attack",
+      "texte": "Deux attaques au lieu d’une quand tu prends l’action Attaque."
+    },
+    {
+      "id": "powerful",
+      "groupe": "passive",
+      "nom": "Powerful Build",
+      "texte": "Avantage pour mettre fin à l’état Agrippé."
+    },
+    {
+      "id": "dueling",
+      "groupe": "passive",
+      "nom": "Dueling",
+      "texte": "+2 aux dégâts des attaques de corps à corps à une main (déjà compté dans les dégâts)."
+    },
+    {
+      "id": "tough",
+      "groupe": "passive",
+      "nom": "Tough",
+      "texte": "+2 PV maximum par niveau (déjà compté dans les 62 PV)."
+    }
+  ],
+  "rappels": [
+    {
+      "sur": [
+        "competence:athletics",
+        "competence:acrobatics",
+        "test:str",
+        "test:dex"
+      ],
+      "texte": "Powerful Build : avantage si c’est pour mettre fin à une saisie."
+    }
+  ],
+  "depart": {
+    "xp": 6600,
+    "po": 625,
+    "barreRapide": [
+      "sacred",
+      "favor",
+      "bless",
+      "loh"
+    ]
+  }
+}

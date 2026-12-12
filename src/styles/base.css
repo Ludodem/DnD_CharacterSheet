@@ -1,0 +1,93 @@
+/* Grimoire enluminé : parchemin, encre sépia, bronze et or, rubriques rouges, reliure de cuir.
+   Ici seulement les couleurs, les polices et trois utilitaires. Chaque composant porte ses styles. */
+:root {
+  color-scheme: light;
+  --page: #dfbd89;
+  --velin: #f4e8c9;
+  --creux: #d8c493;
+  --encre: #2a1c0f;
+  --sourd: #573f22;
+  --filet: #a08248;
+  --regle: #6e5428;
+  --rubrique: #7e1d12;
+  --rubrique-encre: #fbefd0;
+  --or: #a8822a;
+  --or-clair: #ebd083;
+  --cuir-encre: #f1e2bc;
+  --cuir-sourd: #c2ac80;
+  --vert: #4a6b26;
+  --bleu: #27508f;
+  --rouge: #a32b1e;
+  --degats: #ff7f62;
+  --gothique: 'Grenze Gotisch', 'Old English Text MT', Georgia, serif;
+  --capitales: 'IM Fell English SC', 'Alegreya', Georgia, serif;
+  --texte: 'Alegreya', Georgia, 'Times New Roman', serif;
+  --ombre: rgba(45, 25, 6, 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: #22150b;
+  color: var(--encre);
+  font: 17.5px/1.36 var(--texte);
+  font-variant-numeric: lining-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rubrique);
+  outline-offset: 2px;
+}
+
+/* Chiffres : gras, alignés. */
+.chiffre {
+  font-family: var(--texte);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Libellés en petites capitales. */
+.libelle {
+  font: 400 13.5px/1.1 var(--capitales);
+  letter-spacing: 0.05em;
+  color: var(--sourd);
+}
+
+.discret {
+  color: var(--sourd);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
