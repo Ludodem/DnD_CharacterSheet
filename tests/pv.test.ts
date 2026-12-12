@@ -78,6 +78,15 @@ describe('Stone’s Endurance', () => {
     expect([r.reduction, r.degatsRestants, r.etat.pv]).toEqual([4, 0, 62]);
   });
 
+  it('un coup qui dépasse les PV restants : seul ce qui passe sous l’excès est rendu', () => {
+    // 70 dégâts sur 62 PV : 8 de trop. Réduire de 9 ne rend qu’1 PV ; réduire de 5 laisse à 0.
+    const b = subirDegats(p, frais(), 70);
+    expect([b.etat.pv, b.exces]).toEqual([0, 8]);
+    expect(reduireDegats(rngFixe([7]), p, b.etat, 'stone', 70, b.exces)!.etat.pv).toBe(1);
+    expect(reduireDegats(rngFixe([3]), p, b.etat, 'stone', 70, b.exces)!.etat.pv).toBe(0);
+    expect(subirDegats(p, { ...frais(), pvTemp: 5 }, 10).exces).toBe(0);
+  });
+
   it('plus d’utilisation : refus', () => {
     const e: Etat = { ...frais(), ressources: { ...frais().ressources, stone: 0 } };
     expect(reduireDegats(rngFixe([5]), p, e, 'stone', 10)).toBeNull();

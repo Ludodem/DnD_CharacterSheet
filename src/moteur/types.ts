@@ -221,7 +221,6 @@ export interface Personnage {
   actions: ActionDef[];
   rappels: RappelDef[];
   depart: { xp: number; po: number; barreRapide: string[] };
-  images: { portrait: string };
 }
 
 // ---------- État ----------

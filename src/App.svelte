@@ -1,28 +1,38 @@
 <script lang="ts">
-  import { attaquesDisponibles, resumeAttaque } from './moteur/attaques';
-  import { classeArmure, ddSorts, enMetres, perceptionPassive, pvMax, vitesseFt } from './moteur/calculs';
-  import { etatInitial } from './moteur/etat';
-  import { PERSONNAGES } from './personnages';
-
-  // Page provisoire : prouve que la fiche se calcule depuis le fichier du personnage.
-  // L'interface du grimoire arrive à l'étape suivante.
-  const p = PERSONNAGES.korgun;
-  const e = etatInitial(p);
-  const signe = (n: number) => (n < 0 ? '−' : '+') + Math.abs(n);
+  import BarreBas from './composants/BarreBas.svelte';
+  import CarteResultat from './composants/CarteResultat.svelte';
+  import Feuille from './composants/Feuille.svelte';
+  import EnTete from './sections/EnTete.svelte';
+  import Tuiles from './sections/Tuiles.svelte';
+  import Vitaux from './sections/Vitaux.svelte';
 </script>
 
 <main>
-  <h1>{p.identite.nom}</h1>
-  <p>{p.identite.classe} {p.identite.niveau} · {p.identite.espece}</p>
-  <ul>
-    <li>PV {e.pv} / {pvMax(p, e)}</li>
-    <li>CA {classeArmure(p, e).total}</li>
-    <li>Vitesse {String(enMetres(vitesseFt(p, e))).replace('.', ',')} m</li>
-    <li>DD des sorts {ddSorts(p)}</li>
-    <li>Perception passive {perceptionPassive(p)}</li>
-    {#each attaquesDisponibles(p, e) as a (a.id)}
-      {@const r = resumeAttaque(p, e, a)}
-      <li>{a.nom} : {signe(r.bonus)}, {a.de.n}d{a.de.d}+{r.bonusDegats}</li>
-    {/each}
-  </ul>
+  <EnTete />
+  <section>
+    <Vitaux />
+    <Tuiles />
+  </section>
 </main>
+<CarteResultat />
+<BarreBas />
+<Feuille />
+
+<style>
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding-bottom: calc(180px + env(safe-area-inset-bottom, 0px));
+    background:
+      linear-gradient(90deg, rgba(80, 48, 12, 0.3), transparent 24px, transparent calc(100% - 24px), rgba(80, 48, 12, 0.3)),
+      var(--page) url(./kit/parchemin.jpg) top center / 100% auto repeat-y;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
+    min-height: 100vh;
+  }
+  section {
+    display: grid;
+    gap: 18px;
+    margin-top: 30px;
+    padding: 0 16px;
+  }
+</style>

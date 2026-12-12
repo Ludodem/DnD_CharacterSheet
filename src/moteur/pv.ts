@@ -11,16 +11,18 @@ export interface Blessure {
   concentration: string | null;
   /** Le personnage vient de tomber à 0 PV. */
   tombe: boolean;
+  /** Dégâts au-delà de ce qu'il restait de PV : perdus, ils ne se « remboursent » pas. */
+  exces: number;
 }
 
 /** Dégâts subis : les PV temporaires d'abord. À 0 PV, la concentration tombe. */
 export function subirDegats(p: Personnage, e: Etat, n: number): Blessure {
-  if (n <= 0) return { etat: e, concentration: e.concentration, tombe: false };
+  if (n <= 0) return { etat: e, concentration: e.concentration, tombe: false, exces: 0 };
   const temp = Math.min(e.pvTemp, n);
   let etat: Etat = { ...e, pvTemp: e.pvTemp - temp, pv: Math.max(0, e.pv - (n - temp)) };
   const tombe = e.pv > 0 && etat.pv === 0;
   if (etat.pv === 0 && etat.concentration) etat = terminerEffet(p, etat, etat.concentration);
-  return { etat, concentration: e.concentration, tombe };
+  return { etat, concentration: e.concentration, tombe, exces: Math.max(0, n - temp - e.pv) };
 }
 
 /** Soins. Se relever de 0 PV efface les sauvegardes contre la mort. `rendu` = PV réellement regagnés. */
@@ -70,17 +72,18 @@ export interface Reduction {
 }
 
 /**
- * Réduit des dégâts déjà retirés des PV : la part annulée est rendue.
+ * Réduit des dégâts déjà retirés des PV : la part annulée est rendue, une fois déduit l'excès
+ * (un coup de 70 sur 62 PV réduit de 8 laisse toujours à 0).
  * Dépense la ressource de l'action et prend la réaction.
  */
-export function reduireDegats(rng: Rng, p: Personnage, e: Etat, idAction: string, degats: number): Reduction | null {
+export function reduireDegats(rng: Rng, p: Personnage, e: Etat, idAction: string, degats: number, exces = 0): Reduction | null {
   const a = action(p, idAction);
   if (!a.reduction || !a.cout) return null;
   const paye = depenser(e, a.cout.ressource, a.cout.n);
   if (!paye) return null;
   const de = lancer(rng, a.reduction.des);
   const reduction = Math.max(0, Math.min(degats, somme(de) + mod(p, a.reduction.carac)));
-  const { etat } = soigner(p, marquer(paye, a.groupe), reduction);
+  const { etat } = soigner(p, marquer(paye, a.groupe), reduction - exces);
   return { etat, de, reduction, degatsRestants: degats - reduction };
 }
 
