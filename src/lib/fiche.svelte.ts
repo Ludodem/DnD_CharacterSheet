@@ -80,12 +80,32 @@ export const fiche = $state({
   feuille: null as FeuilleOuverte | null,
   historique: [] as Jet[],
   portrait: lire('portrait') ?? portraitParDefaut,
+  /** Faux si le dernier enregistrement sur l'appareil a échoué (stockage plein ou refusé). */
+  enregistre: true,
 });
+
+/* Demande au navigateur de ne pas effacer la fiche quand la place manque. */
+try {
+  void navigator.storage?.persist?.();
+} catch {
+  /* sans importance */
+}
 
 /** Remplace l'état et l'enregistre. */
 export function maj(e: Etat): void {
   fiche.e = { ...e, modifieLe: Date.now() };
-  ecrire('etat', JSON.stringify(fiche.e));
+  fiche.enregistre = ecrire('etat', JSON.stringify(fiche.e));
+}
+
+/** L'illustration choisie par le joueur, ou null s'il a gardé celle d'origine. */
+export const portraitChoisi = (): string | null => (fiche.portrait === portraitParDefaut ? null : fiche.portrait);
+
+/** Remplace la fiche par une sauvegarde importée. */
+export function restaurer(e: Etat, portrait: string | null): void {
+  maj(e);
+  if (portrait) changerPortrait(portrait);
+  fiche.resultat = null;
+  fiche.historique = [];
 }
 
 export const enregistrerPreferences = (): void => void ecrire('ui', JSON.stringify(fiche.ui));
@@ -97,7 +117,7 @@ export function annoncer(titre: string, texte: string, drapeau?: string): void {
 
 export function changerPortrait(dataUrl: string): void {
   fiche.portrait = dataUrl;
-  ecrire('portrait', dataUrl);
+  if (!ecrire('portrait', dataUrl)) fiche.enregistre = false;
 }
 
 export function afficher(r: Resultat, journal = true): void {

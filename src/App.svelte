@@ -13,6 +13,8 @@
   import Ressources from './sections/Ressources.svelte';
   import Tuiles from './sections/Tuiles.svelte';
   import Vitaux from './sections/Vitaux.svelte';
+  import FeuilleSauvegarde from './feuilles/FeuilleSauvegarde.svelte';
+  import { fiche, ouvrirFeuille } from './lib/fiche.svelte';
 </script>
 
 <main>
@@ -28,7 +30,11 @@
   <Section titre="Équipement" cle="equipement"><Equipement /></Section>
   <Section titre="Personnage" cle="personnage"><Personnage /></Section>
   <div class="fin"><Frise /></div>
-  <footer>Enregistré sur cet appareil.</footer>
+  <footer>
+    <button class:alerte={!fiche.enregistre} onclick={() => ouvrirFeuille('Sauvegarde', FeuilleSauvegarde)}>
+      {fiche.enregistre ? 'Enregistré sur cet appareil.' : 'Enregistrement impossible sur cet appareil.'} <u>Sauvegarde</u>
+    </button>
+  </footer>
 </main>
 <CarteResultat />
 <BarreBas />
@@ -49,11 +55,19 @@
     margin-top: 26px;
   }
   footer {
-    padding: 22px 16px 0;
+    padding: 12px 16px 0;
+    text-align: center;
+  }
+  footer button {
+    min-height: 44px;
+    padding: 0 12px;
     font-size: 14px;
     font-style: italic;
-    text-align: center;
     color: var(--sourd);
+  }
+  footer .alerte {
+    color: var(--rubrique);
+    font-weight: 700;
   }
   section {
     display: grid;
