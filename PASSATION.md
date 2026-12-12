@@ -159,3 +159,34 @@ Restent dessinés en code et pourraient recevoir un élément peint : médaillon
 ## 11. Façon de travailler souhaitée
 
 Ludovic préfère parler à Claude Code en ligne de commande et le laisser tout faire : travail en local sur `main`, sans branches ni pull requests, sans notes à tenir de son côté. Il dit « commit & push » quand il veut sauvegarder. Il tient à sa consommation : pas d'agents de relecture lancés en arrière-plan sans lui avoir demandé.
+
+## 12. État de la vraie implémentation
+
+Le prototype est repris en entier dans `src/` (Svelte 5, TypeScript, Vite). Il reste la référence visuelle ; le code qui fait foi est désormais celui-ci.
+
+| Où | Quoi |
+|---|---|
+| `src/moteur/` | Les règles, sans interface ni donnée de personnage. Tout y est testé (`tests/`, `npm test`). |
+| `src/personnages/` | Un fichier JSON et un portrait par joueur, déclarés dans `index.ts`. |
+| `src/lib/` | L'état de la fiche ouverte, les jets, le combat : le lien entre moteur et écran. |
+| `src/sections/`, `src/feuilles/`, `src/composants/` | L'écran : sections de la page, panneaux qui montent du bas, pièces communes. |
+| `src/kit/` | Les images peintes, prêtes à l'emploi. |
+| `.github/workflows/site.yml` | Publication sur GitHub Pages à chaque envoi sur `main`. |
+
+Fait : toutes les sections du prototype ; suivi léger du tour ; cartes d'attaque selon les armes équipées ; export et import d'un fichier de sauvegarde (pied de page) ; installation sur téléphone et usage hors ligne ; une adresse par personnage (`…/#korgun`), avec une page de choix dès qu'il y a plusieurs fiches.
+
+Écarts voulus par rapport au prototype : Stone's Endurance ne rend plus les dégâts en excès d'un coup qui met à 0 ; Divine Smite n'est pas proposé si l'action bonus du tour est déjà prise ; « Relancer » une attaque ne compte pas comme une attaque de plus.
+
+Reste à faire :
+- Passer le dépôt en public et activer Pages (source « GitHub Actions ») : seul Ludovic peut le faire, dans les réglages du dépôt.
+- Les fiches des autres joueurs : il faut leurs données.
+- Données de Korgun en attente : autres sorts de niveau 2 préparés ; effets de la Pèlerine d'ambre, du Trident Magma, du pendentif.
+- Éléments encore dessinés en code, jugés acceptables pour l'instant par Ludovic : jetons du tour, médaillons et pictogrammes de la barre rapide, boutons rouges, pastilles, étoiles, d20 du jet d'attaque.
+- Plus tard : thème sombre ; synchronisation entre appareils (l'état passe par `src/lib/fiche.svelte.ts`, seul endroit à brancher sur un service de stockage).
+
+### Ajouter un joueur
+
+1. Copier `src/personnages/korgun.json` sous un nouveau nom et l'adapter ; l'`id` est celui de l'adresse.
+2. Déposer son portrait dans `src/personnages/<id>/portrait.jpg`.
+3. Le déclarer dans `src/personnages/index.ts`.
+4. `npm test` vérifie la cohérence du fichier (références entre actions, ressources, effets, objets).

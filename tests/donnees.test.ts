@@ -44,3 +44,15 @@ describe.each(Object.values(PERSONNAGES))('fichier de $identite.nom', (p) => {
     expect(p.objets.filter((o) => o.lie).length).toBeLessThanOrEqual(3);
   });
 });
+
+describe('fiche à ouvrir', () => {
+  const aucune = () => null;
+  it('suit l’adresse, puis la dernière fiche ouverte, puis l’unique fiche', async () => {
+    const { ficheDemandee, FICHES } = await import('../src/personnages');
+    const seule = Object.keys(FICHES).length === 1;
+    expect(ficheDemandee('#korgun', aucune)).toBe('korgun');
+    expect(ficheDemandee('', () => 'korgun')).toBe('korgun');
+    expect(ficheDemandee('', () => 'inconnu')).toBe(seule ? 'korgun' : null);
+    expect(ficheDemandee('#inconnu', () => 'korgun')).toBeNull();
+  });
+});

@@ -2,12 +2,14 @@ import type { Component } from 'svelte';
 import type { Mode } from '../moteur/d20';
 import { normaliser } from '../moteur/etat';
 import type { Etat } from '../moteur/types';
-import { FICHES } from '../personnages';
+import { FICHES, ficheDemandee, lireDerniere, retenirDerniere } from '../personnages';
 import { texteSegments, type Resultat } from './resultat';
 
 /* La fiche ouverte : le personnage (fixe) et son état (enregistré sur ce téléphone à chaque changement). */
 
-const id = FICHES[location.hash.slice(1)] ? location.hash.slice(1) : Object.keys(FICHES)[0];
+/* main.ts n'ouvre la fiche que si un personnage est désigné. */
+const id = ficheDemandee(location.hash, lireDerniere) ?? Object.keys(FICHES)[0];
+retenirDerniere(id);
 export const p = FICHES[id].personnage;
 export const portraitParDefaut = FICHES[id].portrait;
 /** Prénom, pour les phrases : « Korgun tombe ». */
