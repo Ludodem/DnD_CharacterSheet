@@ -20,7 +20,7 @@ Il est le testeur et le décideur produit. Il juge sur l'écran, pas sur le code
 |---|---|
 | `prototype/` | Le prototype complet : `index.html` (un seul fichier, HTML + CSS + JS) et les images déjà préparées (recadrées, détourées, allégées). Il s'ouvre directement dans un navigateur. |
 | `images-source/` | Les images d'origine en pleine résolution : le portrait, les 12 éléments du kit graphique, et deux photos de la fiche papier de Ludovic (la référence initiale). |
-| `donnees/korgun.json` | Les données de Korgun extraites du prototype, dans un format proposé. |
+| `src/personnages/korgun.json` | Les données de Korgun, au format du moteur (`src/moteur/types.ts`). Remplace l'ancien `donnees/korgun.json`. |
 
 Le prototype est la **spécification vivante** : en cas de doute sur un comportement, c'est lui qui fait foi, sauf mention contraire ci-dessous.
 
@@ -146,14 +146,15 @@ Restent dessinés en code et pourraient recevoir un élément peint : médaillon
 - Les jets utilisent `crypto.getRandomValues`.
 - État enregistré : PV, ressources, effets, objets, notes, XP, or. Un état d'une ancienne version doit toujours se charger (valeurs par défaut pour les champs absents).
 
-## 10. Questions ouvertes pour Ludovic
+## 10. Questions tranchées par Ludovic
 
-1. Synchronisation : locale par téléphone, ou service de stockage avec vue MJ ?
-2. Comment un joueur crée-t-il sa fiche : saisie dans l'application, ou fichier de données préparé pour lui ?
-3. Suivi du tour (action bonus, réaction) : oui ou non ?
-4. Les cartes d'attaque doivent-elles dépendre des armes équipées ?
-5. Thème sombre (« grimoire à la bougie ») pour jouer dans la pénombre ?
-6. Faut-il gérer la montée de niveau dans l'outil ?
+1. Synchronisation : **locale d'abord**, avec export/import d'un fichier de sauvegarde. Le code doit permettre de brancher un service de stockage plus tard.
+2. Création d'une fiche : **fichier de données préparé** pour chaque joueur. Pas d'écran de création.
+3. Suivi du tour : **oui, léger**. Trois jetons (action, action bonus, réaction) cochés par les actions, corrigeables à la main, et un bouton « nouveau tour ».
+4. Cartes d'attaque : **elles dépendent des armes équipées**.
+5. Thème sombre : **plus tard**.
+6. Montée de niveau : **non, via le fichier** du personnage.
+7. Hébergement : **GitHub Pages**, repo passé en public.
 
 ## 11. Façon de travailler souhaitée
 
