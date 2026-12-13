@@ -25,6 +25,10 @@
       .map((m) => m[0])
       .join('');
 
+  /* Le bandeau au-dessus de la barre : ce qu'il reste des ressources à surveiller, d'un coup d'œil. */
+  const enVue = p.ressources.filter((r) => r.enVue);
+  const MAX_PASTILLES = 5;
+
   /* Appui long sur un raccourci : sa description et de quoi le retirer. L'appui court lance l'action. */
   const DUREE_APPUI_LONG = 500;
   let minuteur: ReturnType<typeof setTimeout> | undefined;
@@ -46,6 +50,21 @@
 </script>
 
 <nav class="barre" aria-label="Actions rapides">
+  {#if enVue.length}
+    <div class="vue">
+      {#each enVue as r (r.id)}
+        {@const n = reste(e, r.id)}
+        <span class="compteur" class:vide={n === 0} role="img" aria-label="{r.nom} : {n} sur {r.max}">
+          {#if r.max <= MAX_PASTILLES && r.icone && ICONES[r.icone]}
+            {#each { length: r.max } as _, i}<img class:depense={i >= n} src={ICONES[r.icone]} alt="" />{/each}
+          {:else}
+            {#if r.icone && ICONES[r.icone]}<img src={ICONES[r.icone]} alt="" />{/if}
+            <b>{n}</b><small>/ {r.max}</small>
+          {/if}
+        </span>
+      {/each}
+    </div>
+  {/if}
   <div class="ligne">
     <button class="mode des" aria-pressed={fiche.mode === 'd'} aria-label="Désavantage au prochain d20" onclick={() => basculer('d')}>Dés.</button>
     <div class="rapides">
@@ -99,6 +118,47 @@
     background: #2a190e url(../kit/cuir.jpg) center 55% / 100% auto;
     border-top: 2px solid var(--or);
     box-shadow: 0 -4px 14px rgba(40, 20, 5, 0.4);
+  }
+  /* Onglet posé sur le bord de la barre, au centre : il ne prend pas de place dans la page. */
+  .vue {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 26px;
+    padding: 0 14px;
+    color: #ebd083;
+    background: #2a190e url(../kit/cuir.jpg) center 55% / 400px auto;
+    border: 2px solid var(--or);
+    border-bottom: 0;
+    border-radius: 13px 13px 0 0;
+    box-shadow: 0 -3px 8px rgba(40, 20, 5, 0.35);
+    pointer-events: none;
+  }
+  .compteur {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font: 700 15px/1 var(--texte);
+  }
+  .compteur img {
+    width: 15px;
+    height: 15px;
+  }
+  .compteur img.depense {
+    opacity: 0.4;
+    filter: grayscale(1);
+  }
+  .compteur small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--cuir-sourd);
+  }
+  .compteur.vide b {
+    color: var(--degats);
   }
   .ligne {
     max-width: 536px;

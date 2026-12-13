@@ -60,7 +60,8 @@
       "precision": "niv. 1 : 2 points · niv. 2 : 3",
       "affichage": "pastilles",
       "icone": "carre",
-      "couleur": "#1F7468"
+      "couleur": "#1F7468",
+      "enVue": true
     },
     {
       "id": "loh",
@@ -77,7 +78,8 @@
       "precision": "+1 au repos court",
       "reposCourt": 1,
       "affichage": "pastilles",
-      "icone": "diamant"
+      "icone": "diamant",
+      "enVue": true
     },
     {
       "id": "stone",

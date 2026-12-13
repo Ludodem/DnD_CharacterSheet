@@ -67,6 +67,8 @@ export interface RessourceDef {
   icone?: string;
   /** Couleur du compteur. */
   couleur?: string;
+  /** Rappelée en permanence dans le bandeau au-dessus de la barre du bas. */
+  enVue?: boolean;
 }
 
 /** Ce qu'un effet actif change. */
