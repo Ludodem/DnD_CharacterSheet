@@ -192,6 +192,8 @@ export interface ActionDef {
   soinReserve?: boolean;
   /** Autres usages à coût fixe de la même réserve (neutraliser un poison). */
   autresUsages?: { nom: string; n: number }[];
+  /** Compagnon que l'action fait apparaître (Find Steed). */
+  invoque?: string;
 }
 
 export interface RappelDef {
@@ -223,6 +225,8 @@ export interface Personnage {
   effets: Record<string, EffetDef>;
   objets: ObjetDef[];
   attaquesSpeciales: AttaqueSpecialeDef[];
+  /** Créatures invoquées par un sort, dont les chiffres suivent le niveau du sort. */
+  compagnons?: CompagnonDef[];
   bottes: Record<string, BotteDef>;
   actions: ActionDef[];
   rappels: RappelDef[];
@@ -238,6 +242,30 @@ export interface ObjetEtat {
   equipe: boolean;
   lie: boolean;
   desc: string;
+}
+
+export interface CompagnonDef {
+  id: string;
+  nom: string;
+  sousTitre: string;
+  ca: { base: number; parNiveau: number };
+  pv: { base: number; parNiveau: number };
+  vitesseFt: number;
+  /** Niveau de sort à partir duquel il vole. */
+  volDesNiveau?: number;
+  /** Modificateurs de caractéristique. */
+  mods: Record<Carac, number>;
+  traits: { nom: string; texte: string }[];
+  /** Attaque au bonus d'attaque de sort du maître ; dégâts = dés + niveau du sort. */
+  attaque: { nom: string; precision?: string; des: Des; type: string };
+  autresActions: string[];
+  bonus: { nom: string; texte: string }[];
+}
+
+/** Un compagnon présent : niveau du sort qui l'a invoqué, PV restants. */
+export interface CompagnonEtat {
+  niveau: number;
+  pv: number;
 }
 
 export interface Tour {
@@ -270,6 +298,8 @@ export interface Etat {
   notes: string;
   barreRapide: string[];
   tour: Tour;
+  /** Compagnons présents, par id. */
+  compagnons: Record<string, CompagnonEtat>;
   /** Date de la dernière modification (ms). */
   modifieLe: number;
 }

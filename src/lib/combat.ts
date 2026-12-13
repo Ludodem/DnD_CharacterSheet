@@ -1,6 +1,7 @@
 import { action, coutSort, depenser, desSmite, effetEnCours, gratuitDisponible, peutPayer, reste, utiliser, type Paiement } from '../moteur/actions';
 import { ajouterBonusContre, ajouterSmite, attaqueDeLAction, lancerAttaque, passerEnCritique, rappelsAttaque, smitesProposables, totauxAttaque, type Attaque, type AttaqueJouee } from '../moteur/attaques';
 import { CARACS, mod } from '../moteur/calculs';
+import { caCompagnon, defCompagnon, invoquer, pvMaxCompagnon } from '../moteur/compagnon';
 import { naturel, totalD20 } from '../moteur/d20';
 import { lancerDegats, totalDegats, type GroupeDegats } from '../moteur/degats';
 import { lancer, rngCrypto, somme } from '../moteur/des';
@@ -135,7 +136,11 @@ const bilan = (id: string): string => `${ressource(id).nom} : ${reste(fiche.e, i
 export function lancerSort(a: ActionDef, o: { niveau?: number; mode?: Paiement; allie?: boolean; critique?: boolean; contre?: boolean } = {}): void {
   const r = utiliser(p, fiche.e, a.id, o);
   if (!r) return;
-  maj(r.etat);
+  maj(a.invoque ? invoquer(p, r.etat, a.invoque, r.niveau!) : r.etat);
+  if (a.invoque) {
+    const c = defCompagnon(p, a.invoque);
+    return annoncer(a.nom, `${c.nom} apparaît : CA ${caCompagnon(c, r.niveau!)}, ${pvMaxCompagnon(c, r.niveau!)} PV. ` + (r.gratuit ? '' : bilan(p.magie!.ressource)), r.gratuit ? 'Gratuit' : undefined);
+  }
   if (a.smite) {
     const niveau = r.niveau!;
     const des = [desSmite(a, niveau), ...(o.contre && a.smite.contre ? [{ ...a.smite.contre.des, label: a.smite.contre.label }] : [])];

@@ -173,7 +173,7 @@ Le prototype est repris en entier dans `src/` (Svelte 5, TypeScript, Vite). Il r
 | `src/kit/` | Les images peintes, prêtes à l'emploi. |
 | `.github/workflows/site.yml` | Publication sur GitHub Pages à chaque envoi sur `main`. |
 
-Fait : toutes les sections du prototype ; suivi léger du tour ; cartes d'attaque selon les armes équipées ; export et import d'un fichier de sauvegarde (pied de page) ; installation sur téléphone et usage hors ligne ; une adresse par personnage (`…/#korgun`), avec une page de choix dès qu'il y a plusieurs fiches.
+Fait : toutes les sections du prototype ; suivi léger du tour ; cartes d'attaque selon les armes équipées ; export et import d'un fichier de sauvegarde (pied de page) ; installation sur téléphone et usage hors ligne ; une adresse par personnage (`…/#korgun`), avec une page de choix dès qu'il y a plusieurs fiches ; la monture de Find Steed (Valdyr), dont la fiche apparaît sous le combat quand le sort est lancé (`compagnons` dans le fichier du personnage, `src/moteur/compagnon.ts`).
 
 Écarts voulus par rapport au prototype : Stone's Endurance ne rend plus les dégâts en excès d'un coup qui met à 0 ; Divine Smite n'est pas proposé si l'action bonus du tour est déjà prise ; « Relancer » une attaque ne compte pas comme une attaque de plus.
 

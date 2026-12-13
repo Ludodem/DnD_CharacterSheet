@@ -72,6 +72,7 @@ describe('smite après l’attaque', () => {
     expect(choix.map((c) => [c.action.id, c.gratuit, c.cout, c.payable])).toEqual([
       ['dsmite', true, 2, true],
       ['tsmite', false, 2, true],
+      ['ssmite', false, 3, true],
     ]);
   });
 
@@ -122,6 +123,15 @@ describe('smite après l’attaque', () => {
       'Si tu touches : Topple, sauvegarde de CON DD 15 ou à terre.',
       'Thunderous Smite : sauvegarde de Force DD 14, sinon repoussée de 3 m et à terre.',
     ]);
+  });
+
+  it('Shining Smite : 2d6 radiants pour 3 points, prend la concentration à Shield of Faith', () => {
+    const { etat, jouee } = touche(demarrerEffet(p, frais(), 'sof').etat);
+    const r = ajouterSmite(rngFixe([4, 6]), p, etat, jouee, 'ssmite')!;
+    expect(totauxAttaque(r.jouee).smite).toBe(10);
+    expect(reste(r.etat, 'sp')).toBe(11);
+    expect(r.etat.concentration).toBe('shining');
+    expect(r.etat.effets).not.toContain('sof');
   });
 
   it('pas assez de spell points : proposé mais impayable', () => {

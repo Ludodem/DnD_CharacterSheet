@@ -25,6 +25,7 @@ describe.each(Object.values(PERSONNAGES))('fichier de $identite.nom', (p) => {
         if (a.effet) expect(!!p.effets[a.effet].concentration, a.id).toBe(!!a.sort.concentration);
       }
       if (a.smite) expect(a.sort, a.id).toBeDefined();
+      if (a.invoque) expect((p.compagnons ?? []).map((c) => c.id), a.id).toContain(a.invoque);
       if (a.soinReserve || a.reduction) expect(a.cout, a.id).toBeDefined();
     }
   });
