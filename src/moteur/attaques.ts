@@ -1,4 +1,4 @@
-import { action, coutSort, desSmite, gratuitDisponible, payer, peutPayer } from './actions';
+import { action, coutSort, demarrerEffet, desSmite, gratuitDisponible, payer, peutPayer } from './actions';
 import { bonusEffets, CARACS, defObjet, desEffets, maitrise, mod, total } from './calculs';
 import { lancerD20, naturel, type JetD20, type Mode } from './d20';
 import { lancerDegats, totalDegats, type GroupeDegats } from './degats';
@@ -220,8 +220,10 @@ export function ajouterSmite(rng: Rng, p: Personnage, e: Etat, j: AttaqueJouee, 
   const paye = payer(p, e, c.action);
   if (!paye) return null;
   const niveau = paye.niveau!;
+  // Un smite à concentration (Shining Smite) démarre son effet et remplace la concentration en cours.
+  const etat = c.action.effet ? demarrerEffet(p, paye.etat, c.action.effet).etat : paye.etat;
   return {
-    etat: marquer(paye.etat, 'bonus'),
+    etat: marquer(etat, 'bonus'),
     jouee: { ...j, smite: { action: action(p, idAction), gratuit: paye.gratuit, niveau, groupes: lancerDegats(rng, [desSmite(c.action, niveau)]), contre: false } },
   };
 }

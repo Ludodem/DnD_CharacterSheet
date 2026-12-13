@@ -208,6 +208,12 @@
           "valeur": 5
         }
       ]
+    },
+    "shining": {
+      "nom": "Shining Smite",
+      "note": "1 min · avantage contre la cible",
+      "couleur": "#F0C75E",
+      "concentration": true
     }
   },
   "objets": [
@@ -440,6 +446,16 @@
       "glyphe": "etincelles"
     },
     {
+      "id": "command",
+      "groupe": "action",
+      "nom": "Command",
+      "sort": {
+        "niveau": 1,
+        "surclassable": true
+      },
+      "texte": "Un ordre d’un mot à une créature à 18 m : sauvegarde de Sagesse (DD 14) ou elle obéit à son prochain tour. Approach, Drop, Flee, Grovel ou Halt. Niveau supérieur : +1 créature par niveau."
+    },
+    {
       "id": "pfeg",
       "groupe": "action",
       "nom": "Protection from Evil and Good",
@@ -554,6 +570,27 @@
       "glyphe": "eclair"
     },
     {
+      "id": "ssmite",
+      "groupe": "bonus",
+      "nom": "Shining Smite",
+      "sort": {
+        "niveau": 2,
+        "surclassable": true,
+        "concentration": true
+      },
+      "effet": "shining",
+      "smite": {
+        "des": {
+          "n": 2,
+          "d": 6
+        },
+        "type": "radiant",
+        "rappel": "Shining Smite : la cible luit 1 minute, les attaques contre elle ont l’avantage et elle ne profite pas de l’invisibilité. Concentration."
+      },
+      "texte": "Sur un coup au but : 2d6 dégâts radiants en plus. La cible luit pendant 1 minute : les attaques contre elle ont l’avantage et elle ne profite pas de l’invisibilité. Concentration. Niveau supérieur : +1d6 par niveau.",
+      "glyphe": "soleil"
+    },
+    {
       "id": "sense",
       "groupe": "bonus",
       "nom": "Divine Sense",
@@ -588,6 +625,15 @@
       "effetSurAllie": "sofa",
       "texte": "Pendant 10 minutes, une créature à 18 m gagne +2 à la CA.",
       "glyphe": "bouclier"
+    },
+    {
+      "id": "lesser",
+      "groupe": "bonus",
+      "nom": "Lesser Restoration",
+      "sort": {
+        "niveau": 2
+      },
+      "texte": "Au toucher, met fin à un état sur une créature : Blinded, Deafened, Paralyzed ou Poisoned."
     },
     {
       "id": "large",
@@ -663,7 +709,7 @@
     }
   ],
   "depart": {
-    "xp": 6600,
+    "xp": 8900,
     "po": 625,
     "barreRapide": [
       "sacred",

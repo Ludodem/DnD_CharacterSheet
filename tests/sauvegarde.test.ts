@@ -33,3 +33,14 @@ describe('sauvegarde', () => {
     expect(nomFichier(korgun, Date.UTC(2026, 11, 12))).toBe('korgun-2026-12-12.json');
   });
 });
+
+describe('mise à jour de la fiche', () => {
+  it('un état enregistré avant l’ajout de sorts garde ses valeurs', async () => {
+    const { normaliser } = await import('../src/moteur/etat');
+    const ancien = { ...frais(), xp: 8900, po: 12, pv: 30 } as Record<string, unknown>;
+    delete ancien.compagnons;
+    const e = normaliser(korgun, JSON.parse(JSON.stringify(ancien)));
+    expect([e.xp, e.po, e.pv]).toEqual([8900, 12, 30]);
+    expect(e.compagnons).toEqual({});
+  });
+});
