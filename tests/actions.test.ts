@@ -125,7 +125,7 @@ describe('concentration', () => {
 describe('Aid', () => {
   it('+5 PV maximum et actuels', () => {
     const e = utiliser(p, { ...frais(), pv: 40 }, 'aid')!.etat;
-    expect([e.pv, pvMax(p, e)]).toEqual([45, 67]);
+    expect([e.pv, pvMax(p, e)]).toEqual([45, 59]);
   });
 
   it('lancé sans moi : aucun effet sur Korgun', () => {
@@ -136,13 +136,13 @@ describe('Aid', () => {
 
   it('à la fin, les PV retombent au maximum normal', () => {
     const actif = demarrerEffet(p, frais(), 'aid').etat;
-    expect(actif.pv).toBe(67);
-    expect(terminerEffet(p, actif, 'aid').pv).toBe(62);
+    expect(actif.pv).toBe(59);
+    expect(terminerEffet(p, actif, 'aid').pv).toBe(54);
     expect(terminerEffet(p, { ...actif, pv: 30 }, 'aid').pv).toBe(30);
   });
 
   it('relancer Aid déjà actif ne cumule pas', () => {
     const e = demarrerEffet(p, demarrerEffet(p, frais(), 'aid').etat, 'aid').etat;
-    expect([e.pv, e.effets]).toEqual([67, ['aid']]);
+    expect([e.pv, e.effets]).toEqual([59, ['aid']]);
   });
 });

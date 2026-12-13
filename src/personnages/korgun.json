@@ -36,7 +36,7 @@
     "intimidation",
     "persuasion"
   ],
-  "pvMax": 62,
+  "pvMax": 54,
   "deDeVie": 10,
   "vitesseFt": 35,
   "attaquesParAction": 2,
@@ -696,7 +696,7 @@
       "id": "tough",
       "groupe": "passive",
       "nom": "Tough",
-      "texte": "+2 PV maximum par niveau (déjà compté dans les 62 PV)."
+      "texte": "+2 PV maximum par niveau (déjà compté dans les 54 PV)."
     }
   ],
   "rappels": [

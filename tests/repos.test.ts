@@ -42,7 +42,7 @@ describe('repos long', () => {
 
   it('tout est restauré', () => {
     expect(e.ressources).toEqual({ sp: 14, loh: 25, cd: 2, stone: 3, smite: 1, steed: 1, large: 1 });
-    expect([e.pv, e.pvTemp, e.desDeVie, e.mortEchecs]).toEqual([62, 0, 5, 0]);
+    expect([e.pv, e.pvTemp, e.desDeVie, e.mortEchecs]).toEqual([54, 0, 5, 0]);
   });
 
   it('tous les effets prennent fin, Aid compris', () => {
@@ -133,7 +133,7 @@ describe('chargement d’un état enregistré', () => {
       barreRapide: ['loh', 'nexistepas', 'loh'],
       objets: [{ id: 'a', nom: 'A', lie: true }, { id: 'b', lie: true }, { id: 'c', lie: true }, { id: 'd', lie: true }, { id: 'a' }, null],
     });
-    expect([e.pv, e.desDeVie, e.bardique]).toEqual([62, 0, 0]);
+    expect([e.pv, e.desDeVie, e.bardique]).toEqual([54, 0, 0]);
     expect(e.ressources.sp).toBe(14);
     expect(e.ressources).not.toHaveProperty('inconnue');
     expect(e.effets).toEqual(['bless']);
@@ -142,8 +142,8 @@ describe('chargement d’un état enregistré', () => {
     expect(e.objets.map((o) => [o.id, o.lie])).toEqual([['a', true], ['b', true], ['c', true], ['d', false]]);
   });
 
-  it('les PV au-dessus de 62 ne tiennent que si Aid est actif', () => {
-    expect(normaliser(p, { pv: 67, effets: ['aid'] }).pv).toBe(67);
-    expect(normaliser(p, { pv: 67 }).pv).toBe(62);
+  it('les PV au-dessus de 54 ne tiennent que si Aid est actif', () => {
+    expect(normaliser(p, { pv: 59, effets: ['aid'] }).pv).toBe(59);
+    expect(normaliser(p, { pv: 59 }).pv).toBe(54);
   });
 });
