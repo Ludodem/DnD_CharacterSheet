@@ -28,7 +28,8 @@ describe('monture de Find Steed', () => {
     expect(totalD20(a.jet)).toBe(15 + 6);
     expect(degatsCompagnon(a)).toBe(6 + 2);
     expect(degatsCompagnon({ ...a, critique: true })).toBe(8 + 6 + 2);
-    expect(attaqueCompagnon(rngFixe([1, 1, 1]), korgun, frais(), 'valdyr')).toBeNull();
+    // Pas encore invoqué : la fiche reste consultable, au niveau de base de Find Steed.
+    expect(degatsCompagnon(attaqueCompagnon(rngFixe([1, 1, 4]), korgun, frais(), 'valdyr'))).toBe(4 + 2);
   });
 
   it('dégâts, soins bornés, disparition à 0 PV', () => {

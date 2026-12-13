@@ -29,9 +29,7 @@
   <Section titre="Ressources" cle="ressources"><Ressources /></Section>
   <Section titre="Combat" cle="combat"><Combat /></Section>
   {#each p.compagnons ?? [] as c (c.id)}
-    {#if fiche.e.compagnons[c.id]}
-      <Section titre={c.nom} cle="compagnon-{c.id}"><Compagnon id={c.id} /></Section>
-    {/if}
+    <Section titre={c.nom} cle="compagnon-{c.id}"><Compagnon id={c.id} /></Section>
   {/each}
   <Section titre="Équipement" cle="equipement"><Equipement /></Section>
   <Section titre="Personnage" cle="personnage"><Personnage /></Section>

@@ -495,7 +495,7 @@
         "niveau": 2
       },
       "gratuit": "steed",
-      "texte": "Invoque Valdyr à 9 m, fidèle et intelligent. Sa fiche apparaît sous le combat. Une utilisation gratuite par repos long (Faithful Steed).",
+      "texte": "Invoque Valdyr à 9 m, fidèle et intelligent. Une utilisation gratuite par repos long (Faithful Steed).",
       "invoque": "valdyr"
     },
     {
