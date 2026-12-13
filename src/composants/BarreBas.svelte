@@ -1,6 +1,7 @@
 <script lang="ts">
   import { actionRapide, disponible, iconeSorts } from '../lib/combat';
-  import { fiche, p } from '../lib/fiche.svelte';
+  import FeuilleRaccourci from '../feuilles/FeuilleRaccourci.svelte';
+  import { fiche, ouvrirFeuille, p } from '../lib/fiche.svelte';
   import { GLYPHES } from '../lib/glyphes';
   import { ICONES } from '../lib/icones';
   import { coutSort, effetEnCours, gratuitDisponible, reste } from '../moteur/actions';
@@ -23,6 +24,25 @@
       .slice(0, 2)
       .map((m) => m[0])
       .join('');
+
+  /* Appui long sur un raccourci : sa description et de quoi le retirer. L'appui court lance l'action. */
+  const DUREE_APPUI_LONG = 500;
+  let minuteur: ReturnType<typeof setTimeout> | undefined;
+  let appuiLong = false;
+  function debutAppui(a: ActionDef) {
+    appuiLong = false;
+    clearTimeout(minuteur);
+    minuteur = setTimeout(() => {
+      appuiLong = true;
+      navigator.vibrate?.(15);
+      ouvrirFeuille(a.nom, FeuilleRaccourci, { id: a.id });
+    }, DUREE_APPUI_LONG);
+  }
+  const finAppui = () => clearTimeout(minuteur);
+  function toucher(a: ActionDef) {
+    if (appuiLong) return void (appuiLong = false);
+    actionRapide(a.id);
+  }
 </script>
 
 <nav class="barre" aria-label="Actions rapides">
@@ -38,7 +58,12 @@
           style:--c={actif ? p.effets[actif].couleur : null}
           aria-label="{a.nom}{actif ? ' (actif)' : ''}"
           title={a.nom}
-          onclick={() => actionRapide(a.id)}
+          onclick={() => toucher(a)}
+          onpointerdown={() => debutAppui(a)}
+          onpointerup={finAppui}
+          onpointerleave={finAppui}
+          onpointercancel={finAppui}
+          oncontextmenu={(ev) => ev.preventDefault()}
         >
           {#if a.glyphe && GLYPHES[a.glyphe]}
             <svg viewBox="0 0 24 24" aria-hidden="true">{@html GLYPHES[a.glyphe]}</svg>
@@ -103,6 +128,10 @@
   }
   .medaillon {
     position: relative;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
     flex: none;
     width: 46px;
     height: 46px;
