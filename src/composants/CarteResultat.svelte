@@ -74,7 +74,7 @@
     position: fixed;
     left: 12px;
     right: 12px;
-    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(108px + env(safe-area-inset-bottom, 0px));
     z-index: 21;
     max-width: 536px;
     max-height: calc(100% - 100px);
