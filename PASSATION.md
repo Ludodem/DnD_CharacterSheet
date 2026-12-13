@@ -160,6 +160,8 @@ Restent dessinés en code et pourraient recevoir un élément peint : médaillon
 
 Ludovic préfère parler à Claude Code en ligne de commande et le laisser tout faire : travail en local sur `main`, sans branches ni pull requests, sans notes à tenir de son côté. Il dit « commit & push » quand il veut sauvegarder. Il tient à sa consommation : pas d'agents de relecture lancés en arrière-plan sans lui avoir demandé.
 
+En session distante, où l'on ne peut pas pousser sur `main` : chaque changement terminé et vérifié passe par une demande de fusion que Claude ouvre et fusionne lui-même, sans redemander (consigne de Ludovic du 13 décembre 2026). Le site se republie à chaque fusion.
+
 ## 12. État de la vraie implémentation
 
 Le prototype est repris en entier dans `src/` (Svelte 5, TypeScript, Vite). Il reste la référence visuelle ; le code qui fait foi est désormais celui-ci.
