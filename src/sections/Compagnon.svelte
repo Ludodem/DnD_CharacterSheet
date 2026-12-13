@@ -7,32 +7,41 @@
   import { annoncer, fiche, imagesCompagnons, maj, ouvrirFeuille, p } from '../lib/fiche.svelte';
   import { signe, virgule } from '../lib/format';
   import { attaqueSorts, CARACS, enMetres } from '../moteur/calculs';
-  import { caCompagnon, defCompagnon, pvMaxCompagnon, renvoyer, voleCompagnon } from '../moteur/compagnon';
+  import { caCompagnon, defCompagnon, niveauCompagnon, pvMaxCompagnon, renvoyer, voleCompagnon } from '../moteur/compagnon';
   import type { Carac } from '../moteur/types';
 
-  /* La fiche d'un compagnon présent (la monture de Find Steed). */
+  /* La fiche d'un compagnon (la monture de Find Steed), toujours consultable ; ses PV ne se suivent qu'une fois invoqué. */
   let { id }: { id: string } = $props();
   const c = $derived(defCompagnon(p, id));
   const present = $derived(fiche.e.compagnons[id]);
+  const niveau = $derived(niveauCompagnon(p, fiche.e, id));
+  const pvMax = $derived(pvMaxCompagnon(c, niveau));
   const image = $derived(imagesCompagnons[id]);
   const ordre = Object.keys(CARACS) as Carac[];
   let agrandi = $state(false);
   let confirme = $state(false);
+
+  function renvoi() {
+    confirme = false;
+    maj(renvoyer(fiche.e, id));
+  }
 </script>
 
-{#if present}
-  {@const niveau = present.niveau}
   <div class="tete">
     {#if image}
       <button class="portrait" aria-label="Agrandir l’illustration de {c.nom}" onclick={() => (agrandi = true)}><img src={image} alt={c.nom} /></button>
     {/if}
     <div class="identite">
-      <span class="discret">{c.sousTitre} · sort de niveau {niveau}</span>
+      <span class="discret sous-titre">{c.sousTitre} · {present ? `niv. ${niveau}` : 'absent'}</span>
       <div class="chiffres">
         <div><b class="chiffre">{caCompagnon(c, niveau)}</b><span class="libelle">CA</span></div>
-        <button aria-label="Points de vie de {c.nom}" onclick={() => ouvrirFeuille(`Points de vie de ${c.nom}`, FeuillePVCompagnon, { id })}>
-          <b class="chiffre">{present.pv}<small> / {pvMaxCompagnon(c, niveau)}</small></b><span class="libelle">PV</span>
-        </button>
+        {#if present}
+          <button aria-label="Points de vie de {c.nom}" onclick={() => ouvrirFeuille(`Points de vie de ${c.nom}`, FeuillePVCompagnon, { id })}>
+            <b class="chiffre souligne">{present.pv}<small> / {pvMax}</small></b><span class="libelle">PV</span>
+          </button>
+        {:else}
+          <div><b class="chiffre">{pvMax}</b><span class="libelle">PV</span></div>
+        {/if}
         <div>
           <b class="chiffre">{virgule(enMetres(c.vitesseFt))}<small> m</small></b><span class="libelle">{voleCompagnon(c, niveau) ? 'Vitesse · vol' : 'Vitesse'}</span>
         </div>
@@ -70,17 +79,18 @@
     {#each c.bonus as b}
       <Bouton etire onclick={() => annoncer(`${c.nom} · ${b.nom}`, b.texte, 'Action bonus')}>{b.nom}</Bouton>
     {/each}
-    {#if confirme}
-      <Bouton etire ton="mauvais" onclick={() => maj(renvoyer(fiche.e, id))}>Confirmer le renvoi</Bouton>
-    {:else}
-      <Bouton etire onclick={() => (confirme = true)}>Renvoyer</Bouton>
+    {#if present}
+      {#if confirme}
+        <Bouton etire ton="mauvais" onclick={renvoi}>Confirmer le renvoi</Bouton>
+      {:else}
+        <Bouton etire onclick={() => (confirme = true)}>Renvoyer</Bouton>
+      {/if}
     {/if}
   </Rangee>
 
   {#if agrandi && image}
     <button class="grand" aria-label="Fermer l’illustration" onclick={() => (agrandi = false)}><img src={image} alt={c.nom} /></button>
   {/if}
-{/if}
 
 <style>
   .tete {
@@ -134,7 +144,13 @@
     font-size: 12px;
     color: var(--rubrique);
   }
-  .chiffres button b {
+  .sous-titre {
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chiffres .souligne {
     border-bottom: 1px dotted var(--regle);
   }
   .mods {

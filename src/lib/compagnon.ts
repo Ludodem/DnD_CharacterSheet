@@ -12,12 +12,11 @@ export function attaquerAvecCompagnon(id: string): void {
   const c = defCompagnon(p, id);
   const demande = fiche.mode;
   fiche.mode = 'n';
-  let a: AttaqueCompagnon | null = attaqueCompagnon(rngCrypto, p, fiche.e, id, demande);
-  if (!a) return;
+  let a: AttaqueCompagnon = attaqueCompagnon(rngCrypto, p, fiche.e, id, demande);
   let premier = true;
 
   const montrer = (): void => {
-    const j = a!;
+    const j = a;
     const nat = naturel(j.jet);
     const detail: Segment[] = [];
     for (const g of j.groupes) {

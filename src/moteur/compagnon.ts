@@ -16,6 +16,11 @@ export const caCompagnon = (c: CompagnonDef, niveau: number): number => c.ca.bas
 export const pvMaxCompagnon = (c: CompagnonDef, niveau: number): number => c.pv.base + c.pv.parNiveau * niveau;
 export const voleCompagnon = (c: CompagnonDef, niveau: number): boolean => c.volDesNiveau != null && niveau >= c.volDesNiveau;
 
+/** Niveau du sort qui l'a invoqué ; s'il n'est pas présent, le niveau de base du sort d'invocation. */
+export function niveauCompagnon(p: Personnage, e: Etat, id: string): number {
+  return e.compagnons[id]?.niveau ?? p.actions.find((a) => a.invoque === id)?.sort?.niveau ?? 1;
+}
+
 /** Fait apparaître le compagnon, frais et dispos. Une nouvelle invocation remplace l'ancienne. */
 export function invoquer(p: Personnage, e: Etat, id: string, niveau: number): Etat {
   const c = defCompagnon(p, id);
@@ -44,15 +49,13 @@ export interface AttaqueCompagnon {
 }
 
 /** L'attaque du compagnon : bonus d'attaque de sort de son maître, dégâts = dés + niveau du sort. */
-export function attaqueCompagnon(rng: Rng, p: Personnage, e: Etat, id: string, demande: Mode = 'n'): AttaqueCompagnon | null {
-  const present = e.compagnons[id];
+export function attaqueCompagnon(rng: Rng, p: Personnage, e: Etat, id: string, demande: Mode = 'n'): AttaqueCompagnon {
   const c = defCompagnon(p, id);
-  if (!present) return null;
   const jet = lancerD20(rng, { demande, fixes: [{ v: attaqueSorts(p) ?? 0, label: 'attaque de sort' }] });
   return {
     jet,
     groupes: lancerDegats(rng, [{ ...c.attaque.des, label: c.attaque.type }]),
-    fixes: [{ v: present.niveau, label: 'niveau du sort' }],
+    fixes: [{ v: niveauCompagnon(p, e, id), label: 'niveau du sort' }],
     critique: false,
   };
 }
