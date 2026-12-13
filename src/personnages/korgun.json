@@ -347,6 +347,61 @@
       "economie": "bonus"
     }
   ],
+  "compagnons": [
+    {
+      "id": "valdyr",
+      "nom": "Valdyr",
+      "sousTitre": "Otherworldly Fey Elk",
+      "ca": {
+        "base": 10,
+        "parNiveau": 1
+      },
+      "pv": {
+        "base": 5,
+        "parNiveau": 10
+      },
+      "vitesseFt": 60,
+      "volDesNiveau": 4,
+      "mods": {
+        "str": 4,
+        "dex": 1,
+        "con": 2,
+        "int": -2,
+        "wis": 1,
+        "cha": -1
+      },
+      "traits": [
+        {
+          "nom": "Telepathy",
+          "texte": "1 mile, avec son maître."
+        },
+        {
+          "nom": "Life Bond",
+          "texte": "Si son maître, à 5 ft ou moins, regagne des PV par un sort de niveau 1 ou plus, Valdyr en regagne autant."
+        }
+      ],
+      "attaque": {
+        "nom": "Slam",
+        "precision": "Non monté",
+        "des": {
+          "n": 1,
+          "d": 8
+        },
+        "type": "psychique"
+      },
+      "autresActions": [
+        "Dash",
+        "Disengage",
+        "Dodge"
+      ],
+      "bonus": [
+        {
+          "nom": "Fey Step",
+          "texte": "Se téléporte, avec son cavalier, jusqu’à 60 ft (18 m)."
+        }
+      ]
+    }
+  ],
   "bottes": {
     "Topple": {
       "regle": "Botte d’arme. Quand tu touches, la cible fait une sauvegarde de Constitution DD 15 (8 + STR + maîtrise) ou tombe à terre.",
@@ -424,7 +479,8 @@
         "niveau": 2
       },
       "gratuit": "steed",
-      "texte": "Invoque à 9 m une monture venue d’un autre plan, fidèle et intelligente. Une utilisation gratuite par repos long (Faithful Steed)."
+      "texte": "Invoque Valdyr à 9 m, fidèle et intelligent. Sa fiche apparaît sous le combat. Une utilisation gratuite par repos long (Faithful Steed).",
+      "invoque": "valdyr"
     },
     {
       "id": "pole",

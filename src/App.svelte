@@ -6,6 +6,7 @@
   import EffetsActifs from './composants/EffetsActifs.svelte';
   import Frise from './composants/Frise.svelte';
   import Combat from './sections/Combat.svelte';
+  import Compagnon from './sections/Compagnon.svelte';
   import Equipement from './sections/Equipement.svelte';
   import Personnage from './sections/Personnage.svelte';
   import Caracteristiques from './sections/Caracteristiques.svelte';
@@ -14,7 +15,7 @@
   import Tuiles from './sections/Tuiles.svelte';
   import Vitaux from './sections/Vitaux.svelte';
   import FeuilleSauvegarde from './feuilles/FeuilleSauvegarde.svelte';
-  import { fiche, ouvrirFeuille } from './lib/fiche.svelte';
+  import { fiche, ouvrirFeuille, p } from './lib/fiche.svelte';
 </script>
 
 <main>
@@ -27,6 +28,11 @@
   <Section titre="Caractéristiques et jets" cle="carac"><Caracteristiques /></Section>
   <Section titre="Ressources" cle="ressources"><Ressources /></Section>
   <Section titre="Combat" cle="combat"><Combat /></Section>
+  {#each p.compagnons ?? [] as c (c.id)}
+    {#if fiche.e.compagnons[c.id]}
+      <Section titre={c.nom} cle="compagnon-{c.id}"><Compagnon id={c.id} /></Section>
+    {/if}
+  {/each}
   <Section titre="Équipement" cle="equipement"><Equipement /></Section>
   <Section titre="Personnage" cle="personnage"><Personnage /></Section>
   <div class="fin"><Frise /></div>

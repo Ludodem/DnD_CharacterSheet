@@ -12,6 +12,7 @@ const id = ficheDemandee(location.hash, lireDerniere) ?? Object.keys(FICHES)[0];
 retenirDerniere(id);
 export const p = FICHES[id].personnage;
 export const portraitParDefaut = FICHES[id].portrait;
+export const imagesCompagnons = FICHES[id].compagnons ?? {};
 /** Prénom, pour les phrases : « Korgun tombe ». */
 export const prenom = p.identite.nom.split(' ')[0];
 

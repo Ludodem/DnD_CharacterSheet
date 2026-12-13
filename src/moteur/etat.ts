@@ -29,6 +29,7 @@ export function etatInitial(p: Personnage): Etat {
     notes: '',
     barreRapide: [...p.depart.barreRapide],
     tour: tourVierge(),
+    compagnons: {},
     modifieLe: 0,
   };
 }
@@ -88,6 +89,15 @@ export function normaliser(p: Personnage, brut: unknown): Etat {
     : base.barreRapide;
   const t = d.tour && typeof d.tour === 'object' ? d.tour : {};
   e.tour = { action: !!t.action, bonus: !!t.bonus, reaction: !!t.reaction, attaques: entier(t.attaques, 0, 99, 0) };
+  const cs = d.compagnons && typeof d.compagnons === 'object' ? d.compagnons : {};
+  e.compagnons = {};
+  for (const c of p.compagnons ?? []) {
+    const x = cs[c.id];
+    if (!x || typeof x !== 'object') continue;
+    const niveau = entier(x.niveau, 1, 9, 1);
+    const max = c.pv.base + c.pv.parNiveau * niveau;
+    e.compagnons[c.id] = { niveau, pv: entier(x.pv, 1, max, max) };
+  }
   e.modifieLe = typeof d.modifieLe === 'number' && Number.isFinite(d.modifieLe) ? d.modifieLe : 0;
   return e;
 }
