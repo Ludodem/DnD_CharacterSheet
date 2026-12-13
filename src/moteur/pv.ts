@@ -73,7 +73,7 @@ export interface Reduction {
 
 /**
  * Réduit des dégâts déjà retirés des PV : la part annulée est rendue, une fois déduit l'excès
- * (un coup de 70 sur 62 PV réduit de 8 laisse toujours à 0).
+ * (un coup de 62 sur 54 PV réduit de 8 laisse toujours à 0).
  * Dépense la ressource de l'action et prend la réaction.
  */
 export function reduireDegats(rng: Rng, p: Personnage, e: Etat, idAction: string, degats: number, exces = 0): Reduction | null {

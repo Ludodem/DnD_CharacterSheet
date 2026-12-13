@@ -53,8 +53,8 @@ describe('valeurs de la fiche de Korgun', () => {
   });
 
   it('Aid : +5 PV maximum', () => {
-    expect(pvMax(p, frais())).toBe(62);
-    expect(pvMax(p, demarrerEffet(p, frais(), 'aid').etat)).toBe(67);
+    expect(pvMax(p, frais())).toBe(54);
+    expect(pvMax(p, demarrerEffet(p, frais(), 'aid').etat)).toBe(59);
   });
 });
 

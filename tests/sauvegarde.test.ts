@@ -44,3 +44,12 @@ describe('mise à jour de la fiche', () => {
     expect(e.compagnons).toEqual({});
   });
 });
+
+describe('correction des PV maximum', () => {
+  it('une fiche enregistrée à 62 PV retombe à 54, le reste est gardé', async () => {
+    const { normaliser } = await import('../src/moteur/etat');
+    const e = normaliser(korgun, { ...frais(), pv: 62, xp: 8900, po: 700, notes: 'x' });
+    expect([e.pv, e.xp, e.po, e.notes]).toEqual([54, 8900, 700, 'x']);
+    expect(normaliser(korgun, { ...frais(), pv: 31 }).pv).toBe(31);
+  });
+});

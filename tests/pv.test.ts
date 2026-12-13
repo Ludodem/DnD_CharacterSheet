@@ -9,9 +9,9 @@ import { frais, korgun as p } from './aide';
 describe('dégâts subis', () => {
   it('les PV temporaires d’abord', () => {
     const { etat } = subirDegats(p, { ...frais(), pvTemp: 8 }, 5);
-    expect([etat.pv, etat.pvTemp]).toEqual([62, 3]);
+    expect([etat.pv, etat.pvTemp]).toEqual([54, 3]);
     const suite = subirDegats(p, etat, 10).etat;
-    expect([suite.pv, suite.pvTemp]).toEqual([55, 0]);
+    expect([suite.pv, suite.pvTemp]).toEqual([47, 0]);
   });
 
   it('jamais sous 0 ; à 0 PV la concentration tombe', () => {
@@ -60,7 +60,7 @@ describe('Stone’s Endurance', () => {
     const r = reduireDegats(rngFixe([7]), p, b.etat, 'stone', 20)!;
     expect(r.reduction).toBe(9);
     expect(r.degatsRestants).toBe(11);
-    expect(r.etat.pv).toBe(51);
+    expect(r.etat.pv).toBe(43);
     expect(reste(r.etat, 'stone')).toBe(2);
     expect(r.etat.tour.reaction).toBe(true);
   });
@@ -75,15 +75,15 @@ describe('Stone’s Endurance', () => {
   it('ne réduit pas plus que les dégâts subis', () => {
     const b = subirDegats(p, frais(), 4);
     const r = reduireDegats(rngFixe([12]), p, b.etat, 'stone', 4)!;
-    expect([r.reduction, r.degatsRestants, r.etat.pv]).toEqual([4, 0, 62]);
+    expect([r.reduction, r.degatsRestants, r.etat.pv]).toEqual([4, 0, 54]);
   });
 
   it('un coup qui dépasse les PV restants : seul ce qui passe sous l’excès est rendu', () => {
-    // 70 dégâts sur 62 PV : 8 de trop. Réduire de 9 ne rend qu’1 PV ; réduire de 5 laisse à 0.
-    const b = subirDegats(p, frais(), 70);
+    // 62 dégâts sur 54 PV : 8 de trop. Réduire de 9 ne rend qu’1 PV ; réduire de 5 laisse à 0.
+    const b = subirDegats(p, frais(), 62);
     expect([b.etat.pv, b.exces]).toEqual([0, 8]);
-    expect(reduireDegats(rngFixe([7]), p, b.etat, 'stone', 70, b.exces)!.etat.pv).toBe(1);
-    expect(reduireDegats(rngFixe([3]), p, b.etat, 'stone', 70, b.exces)!.etat.pv).toBe(0);
+    expect(reduireDegats(rngFixe([7]), p, b.etat, 'stone', 62, b.exces)!.etat.pv).toBe(1);
+    expect(reduireDegats(rngFixe([3]), p, b.etat, 'stone', 62, b.exces)!.etat.pv).toBe(0);
     expect(subirDegats(p, { ...frais(), pvTemp: 5 }, 10).exces).toBe(0);
   });
 
@@ -95,14 +95,14 @@ describe('Stone’s Endurance', () => {
 
 describe('soins', () => {
   it('plafonnés au maximum, Aid compris', () => {
-    expect(soigner(p, { ...frais(), pv: 60 }, 10)).toMatchObject({ rendu: 2, etat: { pv: 62 } });
-    const aid = demarrerEffet(p, { ...frais(), pv: 60 }, 'aid').etat;
-    expect(soigner(p, aid, 10).etat.pv).toBe(67);
+    expect(soigner(p, { ...frais(), pv: 52 }, 10)).toMatchObject({ rendu: 2, etat: { pv: 54 } });
+    const aid = demarrerEffet(p, { ...frais(), pv: 52 }, 'aid').etat;
+    expect(soigner(p, aid, 10).etat.pv).toBe(59);
   });
 
   it('Lay on Hands sur soi et sur un allié', () => {
-    const moi = soinReserve(p, { ...frais(), pv: 50 }, 'loh', 8, true)!;
-    expect([moi.etat.pv, reste(moi.etat, 'loh'), moi.etat.tour.bonus]).toEqual([58, 17, true]);
+    const moi = soinReserve(p, { ...frais(), pv: 40 }, 'loh', 8, true)!;
+    expect([moi.etat.pv, reste(moi.etat, 'loh'), moi.etat.tour.bonus]).toEqual([48, 17, true]);
     const allie = soinReserve(p, { ...frais(), pv: 50 }, 'loh', 8, false)!;
     expect([allie.etat.pv, reste(allie.etat, 'loh')]).toEqual([50, 17]);
     expect(soinReserve(p, frais(), 'loh', 26, true)).toBeNull();
